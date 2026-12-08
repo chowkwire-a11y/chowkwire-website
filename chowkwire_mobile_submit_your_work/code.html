@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChowkWire Mobile — Submit Your Work</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-maroon': '#4B0015',
+        'royal-purple': '#51246D',
+        'antique-gold': '#D5A45A',
+        'warm-ivory': '#FFF9F0',
+        'dark-charcoal': '#202020',
+        'pure-white': '#FFFFFF',
+        'accent': '#D5A45A',
+        'on-accent': '#291800',
+        'accent-container': '#FFEEDB',
+        'on-accent-container': '#442B00',
+        'success': '#1B6B3A',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6F2B',
+        'on-warning': '#060606',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#4B0015',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFECED',
+        'light-on-primary-container': '#400011',
+        'light-secondary': '#51246D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCECFF',
+        'light-on-secondary-container': '#30004B',
+        'light-surface': '#FFF9F0',
+        'light-surface-container-low': '#F6F0E7',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E7E2D9',
+        'light-on-surface': '#202020',
+        'light-on-surface-variant': '#494640',
+        'light-outline': '#7A776F',
+        'light-outline-variant': '#CBC6BD',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#400011',
+        'dark-primary-container': '#601023',
+        'dark-on-primary-container': '#FFD9DC',
+        'dark-secondary': '#E5B4FF',
+        'dark-on-secondary': '#30004B',
+        'dark-secondary-container': '#471A63',
+        'dark-on-secondary-container': '#F4D9FF',
+        'dark-surface': '#1D1B16',
+        'dark-surface-container-low': '#261819',
+        'dark-surface-container': '#32302A',
+        'dark-surface-container-high': '#3D2C2E',
+        'dark-on-surface': '#F6F0E7',
+        'dark-on-surface-variant': '#CBC6BD',
+        'dark-outline': '#949089',
+        'dark-outline-variant': '#494640',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="bg-deep-maroon text-pure-white border-b-2 border-accent sticky top-0 z-40 px-gutter-md py-gutter-sm flex items-center justify-between">
+      <a href="../chowkwire_mobile_homepage/code.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-pure-white"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span><span>Home</span></a>
+      <span class="font-headline text-headline-sm text-pure-white">Submit Manuscript</span>
+      <a href="../chowkwire_mobile_student_dashboard/code.html" class="font-label text-label-sm text-accent">Dashboard</a>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between bg-light-primary-container text-light-on-primary-container px-gutter-md py-gutter-xs rounded font-label text-label-sm">
+        <span>Step 1 of 5: Author Information</span>
+        <span class="tabular-nums">20%</span>
+      </div>
+      <h1 class="font-display text-headline-xl-mobile text-balance">Submit Your Research</h1>
+      <form onsubmit="event.preventDefault(); document.getElementById(&#39;m-sub-msg&#39;).classList.remove(&#39;hidden&#39;);" class="bg-light-surface-container border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md">Full Name *</span><input type="text" required placeholder="Aarav Sharma" class="px-gutter-sm py-gutter-sm bg-light-surface border border-light-outline-variant rounded"></label>
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md">University Email *</span><input type="email" required placeholder="aarav@nludelhi.ac.in" class="px-gutter-sm py-gutter-sm bg-light-surface border border-light-outline-variant rounded"></label>
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md">University / College *</span><input type="text" required placeholder="NLU Delhi" class="px-gutter-sm py-gutter-sm bg-light-surface border border-light-outline-variant rounded"></label>
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md">Research Title *</span><input type="text" required placeholder="Manuscript title" class="px-gutter-sm py-gutter-sm bg-light-surface border border-light-outline-variant rounded"></label>
+        <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md">Upload PDF / DOCX *</span><input type="file" accept=".pdf,.doc,.docx" class="font-body text-body-sm"></label>
+        <button type="submit" class="w-full py-gutter-sm bg-light-primary text-light-on-primary rounded font-label text-label-lg">Submit Publication</button>
+        <p id="m-sub-msg" class="hidden font-body text-body-sm text-success">Your submission has been received successfully and will be reviewed by the ChowkWire Editorial Team.</p>
+      </form>
+    </main>
+  </div>
+
+
+</body></html>

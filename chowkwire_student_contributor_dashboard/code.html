@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Contributor Dashboard — ChowkWire</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-maroon': '#4B0015',
+        'royal-purple': '#51246D',
+        'antique-gold': '#D5A45A',
+        'warm-ivory': '#FFF9F0',
+        'dark-charcoal': '#202020',
+        'pure-white': '#FFFFFF',
+        'accent': '#D5A45A',
+        'on-accent': '#291800',
+        'accent-container': '#FFEEDB',
+        'on-accent-container': '#442B00',
+        'success': '#1B6B3A',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6F2B',
+        'on-warning': '#060606',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#4B0015',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFECED',
+        'light-on-primary-container': '#400011',
+        'light-secondary': '#51246D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCECFF',
+        'light-on-secondary-container': '#30004B',
+        'light-surface': '#FFF9F0',
+        'light-surface-container-low': '#F6F0E7',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E7E2D9',
+        'light-on-surface': '#202020',
+        'light-on-surface-variant': '#494640',
+        'light-outline': '#7A776F',
+        'light-outline-variant': '#CBC6BD',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#400011',
+        'dark-primary-container': '#601023',
+        'dark-on-primary-container': '#FFD9DC',
+        'dark-secondary': '#E5B4FF',
+        'dark-on-secondary': '#30004B',
+        'dark-secondary-container': '#471A63',
+        'dark-on-secondary-container': '#F4D9FF',
+        'dark-surface': '#1D1B16',
+        'dark-surface-container-low': '#261819',
+        'dark-surface-container': '#32302A',
+        'dark-surface-container-high': '#3D2C2E',
+        'dark-on-surface': '#F6F0E7',
+        'dark-on-surface-variant': '#CBC6BD',
+        'dark-outline': '#949089',
+        'dark-outline-variant': '#494640',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Masthead -->
+    <header class="bg-deep-maroon text-pure-white border-b-2 border-accent">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../chowkwire_homepage/code.html" class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvF3juuM6-2Eekl04rGUHOpjvQI1Y0dmxmu03RLTcQdQwDTc3Zi85A4k9PAiHUG3uSUWs63xgyateTmosOi4djcT2kdHDuGGUi5APqHzBj_mmp1UKHPmDnS6u3vyfMyVsY_Srn_Z2RkPWTvBVBSIezbM1dQIi7Nae2M457pN2KZblzDiDbjvnMP7qXwCHf30V-dzCnGlBrnevzshSR4PYqRN9_dGTue0_FHwk52v8p_tcthtg6C_fWySRS" alt="ChowkWire logo" class="h-12 sm:h-14 w-auto object-contain rounded-sm">
+            <div class="flex flex-col border-l border-accent pl-gutter-md">
+              <span class="font-headline text-headline-sm text-pure-white">Student Contributor Dashboard</span>
+              <span class="font-body text-body-sm text-accent">Private Manuscript Tracking · Authenticated Session</span>
+            </div>
+          </a>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-accent text-pure-white font-label text-label-sm">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <a href="../chowkwire_submit_your_work/code.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-accent text-on-accent rounded font-label text-label-lg hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Submit New Paper</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Sidebar: Student Profile & Navigation (4 cols) -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+        <section class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant border-t-4 border-t-light-secondary dark:border-t-dark-secondary rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-14 h-14 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center font-headline text-headline-md">KM</div>
+            <div class="flex flex-col">
+              <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Kabir Malhotra</h1>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">National Law University, Delhi</span>
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">4th Year · B.A., LL.B. (Hons.)</span>
+            </div>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Research interests: Constitutional Federalism, Fiscal Devolution, and Administrative Law.
+          </p>
+          <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <a href="../chowkwire_author_profile_publication_history/code.html" class="px-gutter-md py-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant rounded font-label text-label-md hover:border-light-secondary">View Public Profile</a>
+            <button type="button" onclick="showToast(&#39;Profile editor opened (syncs to AUTHORS sheet).&#39;)" class="px-gutter-md py-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container-low rounded font-label text-label-md">Edit Profile</button>
+          </div>
+        </section>
+
+        <!-- Editorial Notifications -->
+        <section class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Editorial Notifications</h2>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm tabular-nums">2</span>
+          </div>
+          <ul class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant font-body text-body-sm">
+            <li class="py-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-accent-container dark:text-accent">Revision Requested · CW-SUB-2026-8410</span>
+              <span>Editor requested expanded footnotes on GST Council voting thresholds before final approval.</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">06 Dec 2026</span>
+            </li>
+            <li class="pt-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-success">Published · CW-CC-2026-008</span>
+              <span>Your Case Comment on Article 279A is now live in the Research Directory.</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">24 Nov 2026</span>
+            </li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- Right Main Area: Submissions & Status Tracking (8 cols) -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+        <!-- Summary Metrics -->
+        <section class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+          <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Submissions</span>
+            <span class="font-headline text-headline-lg tabular-nums">4</span>
+          </div>
+          <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Under Review</span>
+            <span class="font-headline text-headline-lg text-light-secondary dark:text-dark-secondary tabular-nums">1</span>
+          </div>
+          <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Revision Requested</span>
+            <span class="font-headline text-headline-lg text-warning tabular-nums">1</span>
+          </div>
+          <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Published Papers</span>
+            <span class="font-headline text-headline-lg text-success tabular-nums">2</span>
+          </div>
+        </section>
+
+        <!-- My Submissions Table -->
+        <section class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">My Submissions &amp; Review Status</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Private manuscripts are isolated to your account and never exposed to other contributors.</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <th class="px-gutter-md py-gutter-sm">Submission ID</th>
+                  <th class="px-gutter-md py-gutter-sm">Research Title</th>
+                  <th class="px-gutter-md py-gutter-sm">Submitted</th>
+                  <th class="px-gutter-md py-gutter-sm">Status</th>
+                  <th class="px-gutter-md py-gutter-sm">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant font-body text-body-sm">
+                <tr>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-sm tabular-nums">CW-SUB-2026-8492</td>
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md">Judicial Review of Governor Assent Timelines Under Article 200</td>
+                  <td class="px-gutter-md py-gutter-md tabular-nums">07 Dec 2026</td>
+                  <td class="px-gutter-md py-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Under Editorial Review</span></td>
+                  <td class="px-gutter-md py-gutter-md"><button type="button" onclick="showToast(&#39;Viewing submission CW-SUB-2026-8492&#39;)" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">Track</button></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-sm tabular-nums">CW-SUB-2026-8410</td>
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md">Cooperative Federalism in Inter-State Water Tribunal Awards</td>
+                  <td class="px-gutter-md py-gutter-md tabular-nums">29 Nov 2026</td>
+                  <td class="px-gutter-md py-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">Revision Requested</span></td>
+                  <td class="px-gutter-md py-gutter-md"><a href="../chowkwire_submit_your_work/code.html" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">Upload Revision</a></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-md font-mono text-mono-sm tabular-nums">CW-CC-2026-008</td>
+                  <td class="px-gutter-md py-gutter-md font-label text-label-md">Federalism and GST Compensation Disputes: Reading Article 279A</td>
+                  <td class="px-gutter-md py-gutter-md tabular-nums">10 Nov 2026</td>
+                  <td class="px-gutter-md py-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">Published</span></td>
+                  <td class="px-gutter-md py-gutter-md"><a href="../chowkwire_research_paper_detail_pdf_preview/code.html" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary hover:underline">View Live Paper</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="bg-deep-maroon text-pure-white border-t-2 border-accent mt-auto">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm font-body text-body-sm text-warm-ivory opacity-85">
+        <span>© 2026 ChowkWire Contributor Portal</span>
+        <a href="../chowkwire_homepage/code.html" class="hover:text-accent">Return to Public Homepage</a>
+      </div>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg right-gutter-lg z-50 px-gutter-lg py-gutter-sm rounded bg-dark-charcoal text-pure-white border border-accent font-label text-label-md">
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      function applyTheme(isDark) {
+        if (isDark) { html.classList.add('dark'); themeIcon.textContent = 'light_mode'; }
+        else { html.classList.remove('dark'); themeIcon.textContent = 'dark_mode'; }
+      }
+      try { if (localStorage.getItem('chowkwire_theme') === 'dark') applyTheme(true); } catch (e) {}
+      themeToggle.addEventListener('click', function () {
+        const isDark = !html.classList.contains('dark');
+        applyTheme(isDark);
+        try { localStorage.setItem('chowkwire_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+    })();
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__cwToast);
+      window.__cwToast = setTimeout(function () { t.classList.add('hidden'); }, 3000);
+    }
+  </script>
+
+
+</body></html>

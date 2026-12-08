@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News Publishing Editor — ChowkWire</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-maroon': '#4B0015',
+        'royal-purple': '#51246D',
+        'antique-gold': '#D5A45A',
+        'warm-ivory': '#FFF9F0',
+        'dark-charcoal': '#202020',
+        'pure-white': '#FFFFFF',
+        'accent': '#D5A45A',
+        'on-accent': '#291800',
+        'accent-container': '#FFEEDB',
+        'on-accent-container': '#442B00',
+        'success': '#1B6B3A',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6F2B',
+        'on-warning': '#060606',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#4B0015',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFECED',
+        'light-on-primary-container': '#400011',
+        'light-secondary': '#51246D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCECFF',
+        'light-on-secondary-container': '#30004B',
+        'light-surface': '#FFF9F0',
+        'light-surface-container-low': '#F6F0E7',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E7E2D9',
+        'light-on-surface': '#202020',
+        'light-on-surface-variant': '#494640',
+        'light-outline': '#7A776F',
+        'light-outline-variant': '#CBC6BD',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#400011',
+        'dark-primary-container': '#601023',
+        'dark-on-primary-container': '#FFD9DC',
+        'dark-secondary': '#E5B4FF',
+        'dark-on-secondary': '#30004B',
+        'dark-secondary-container': '#471A63',
+        'dark-on-secondary-container': '#F4D9FF',
+        'dark-surface': '#1D1B16',
+        'dark-surface-container-low': '#261819',
+        'dark-surface-container': '#32302A',
+        'dark-surface-container-high': '#3D2C2E',
+        'dark-on-surface': '#F6F0E7',
+        'dark-on-surface-variant': '#CBC6BD',
+        'dark-outline': '#949089',
+        'dark-outline-variant': '#494640',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Private Editorial Top Bar -->
+    <header class="bg-deep-maroon text-pure-white border-b-2 border-accent">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../chowkwire_admin_dashboard/code.html" class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvF3juuM6-2Eekl04rGUHOpjvQI1Y0dmxmu03RLTcQdQwDTc3Zi85A4k9PAiHUG3uSUWs63xgyateTmosOi4djcT2kdHDuGGUi5APqHzBj_mmp1UKHPmDnS6u3vyfMyVsY_Srn_Z2RkPWTvBVBSIezbM1dQIi7Nae2M457pN2KZblzDiDbjvnMP7qXwCHf30V-dzCnGlBrnevzshSR4PYqRN9_dGTue0_FHwk52v8p_tcthtg6C_fWySRS" alt="ChowkWire logo" class="h-10 w-auto object-contain rounded-sm">
+            <span class="font-headline text-headline-sm text-pure-white">ChowkWire Editorial Desk</span>
+          </a>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-accent text-on-accent font-label text-label-sm uppercase tracking-wider">News Editor</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-accent text-pure-white font-label text-label-sm">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <a href="../chowkwire_homepage/code.html" class="px-gutter-sm py-gutter-xs rounded border border-accent text-pure-white font-label text-label-sm hover:bg-accent hover:text-on-accent">Public Site</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Sidebar (3 cols) -->
+      <aside aria-label="Editorial navigation" class="lg:col-span-3 bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="px-gutter-sm py-gutter-xs font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">Editorial Modules</span>
+        <a href="../chowkwire_admin_dashboard/code.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Admin Overview</span>
+        </a>
+        <a href="../chowkwire_editorial_review_management/code.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+          <span>Editorial Review Queue</span>
+        </a>
+        <a href="#editor" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+          <span>News Publishing Editor</span>
+        </a>
+      </aside>
+
+      <!-- Main News Editor Form (9 cols) -->
+      <main id="editor" class="lg:col-span-9 flex flex-col gap-gutter-lg">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-display text-headline-xl-mobile lg:text-headline-xl text-light-on-surface dark:text-dark-on-surface">News Publishing Editor</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Fields map directly to the <span class="font-mono">NEWS_DATABASE</span> Google Sheet schema. Human approval required before publishing.</p>
+          </div>
+          <span id="editorial-status-badge" class="px-gutter-md py-gutter-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-md">Status: Draft</span>
+        </header>
+
+        <form onsubmit="publishAction(event, &#39;Published&#39;)" class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm">News_ID (Auto)</span>
+              <input type="text" value="CW-NEWS-2026-1085" readonly class="px-gutter-sm py-gutter-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded font-mono text-mono-sm">
+            </label>
+            <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm">URL Slug</span>
+              <input type="text" placeholder="supreme-court-tribunal-independence-verdict" class="px-gutter-sm py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-mono text-mono-sm">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md">Headline *</span>
+            <input type="text" required placeholder="Enter factual broadsheet headline..." class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-headline text-headline-sm">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md">Short Summary *</span>
+            <textarea rows="2" required placeholder="Two-sentence summary for homepage cards and social previews..." class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md"></textarea>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md">Full Article Body *</span>
+            <textarea rows="6" required placeholder="Write verified original reporting here..." class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md"></textarea>
+          </label>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm">Category *</span>
+              <select class="px-gutter-sm py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-sm">
+                <option>Breaking News</option>
+                <option>National News</option>
+                <option>Politics</option>
+                <option>Legal News</option>
+                <option selected>Supreme Court</option>
+                <option>High Courts</option>
+                <option>Government Policies</option>
+                <option>Education</option>
+                <option>International News</option>
+                <option>Business and Economy</option>
+                <option>Current Affairs</option>
+                <option>Explainers</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm">Author_ID *</span>
+              <select class="px-gutter-sm py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-sm">
+                <option>AUTH-001 · Ananya Deshmukh</option>
+                <option>AUTH-004 · Vikramaditya Rao</option>
+                <option>AUTH-007 · Meera Krishnan</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm">Schedule Publish_Date</span>
+              <input type="datetime-local" class="px-gutter-sm py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-mono text-mono-sm">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm">Source Name &amp; Original Source_URL *</span>
+              <input type="url" placeholder="https://main.sci.gov.in/..." class="px-gutter-sm py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-sm">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm">SEO_Title &amp; Meta Description</span>
+              <input type="text" placeholder="SEO title (max 60 chars) | ChowkWire" class="px-gutter-sm py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-sm">
+            </label>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="setStatus(&#39;Draft&#39;)" class="px-gutter-md py-gutter-sm border border-light-outline-variant dark:border-dark-outline-variant rounded font-label text-label-md">Save Draft</button>
+              <button type="button" onclick="setStatus(&#39;Scheduled&#39;)" class="px-gutter-md py-gutter-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded font-label text-label-md">Schedule Publication</button>
+            </div>
+            <button type="submit" class="px-gutter-xl py-gutter-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded font-label text-label-lg hover:opacity-90">Approve &amp; Publish Article</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg right-gutter-lg z-50 px-gutter-lg py-gutter-sm rounded bg-dark-charcoal text-pure-white border border-accent font-label text-label-md">
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      function applyTheme(isDark) {
+        if (isDark) { html.classList.add('dark'); themeIcon.textContent = 'light_mode'; }
+        else { html.classList.remove('dark'); themeIcon.textContent = 'dark_mode'; }
+      }
+      try { if (localStorage.getItem('chowkwire_theme') === 'dark') applyTheme(true); } catch (e) {}
+      themeToggle.addEventListener('click', function () {
+        const isDark = !html.classList.contains('dark');
+        applyTheme(isDark);
+        try { localStorage.setItem('chowkwire_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+    })();
+    function setStatus(status) {
+      document.getElementById('editorial-status-badge').textContent = 'Status: ' + status;
+      showToast('Article status updated to ' + status + ' (ready for NEWS_DATABASE sync).');
+    }
+    function publishAction(e, status) {
+      e.preventDefault();
+      setStatus(status);
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__cwToast);
+      window.__cwToast = setTimeout(function () { t.classList.add('hidden'); }, 3000);
+    }
+  </script>
+
+
+</body></html>

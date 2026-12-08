@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — ChowkWire</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-maroon': '#4B0015',
+        'royal-purple': '#51246D',
+        'antique-gold': '#D5A45A',
+        'warm-ivory': '#FFF9F0',
+        'dark-charcoal': '#202020',
+        'pure-white': '#FFFFFF',
+        'accent': '#D5A45A',
+        'on-accent': '#291800',
+        'accent-container': '#FFEEDB',
+        'on-accent-container': '#442B00',
+        'success': '#1B6B3A',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6F2B',
+        'on-warning': '#060606',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#4B0015',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFECED',
+        'light-on-primary-container': '#400011',
+        'light-secondary': '#51246D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCECFF',
+        'light-on-secondary-container': '#30004B',
+        'light-surface': '#FFF9F0',
+        'light-surface-container-low': '#F6F0E7',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E7E2D9',
+        'light-on-surface': '#202020',
+        'light-on-surface-variant': '#494640',
+        'light-outline': '#7A776F',
+        'light-outline-variant': '#CBC6BD',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#400011',
+        'dark-primary-container': '#601023',
+        'dark-on-primary-container': '#FFD9DC',
+        'dark-secondary': '#E5B4FF',
+        'dark-on-secondary': '#30004B',
+        'dark-secondary-container': '#471A63',
+        'dark-on-secondary-container': '#F4D9FF',
+        'dark-surface': '#1D1B16',
+        'dark-surface-container-low': '#261819',
+        'dark-surface-container': '#32302A',
+        'dark-surface-container-high': '#3D2C2E',
+        'dark-on-surface': '#F6F0E7',
+        'dark-on-surface-variant': '#CBC6BD',
+        'dark-outline': '#949089',
+        'dark-outline-variant': '#494640',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="bg-deep-maroon text-pure-white border-b-2 border-accent">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../chowkwire_homepage/code.html" class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvF3juuM6-2Eekl04rGUHOpjvQI1Y0dmxmu03RLTcQdQwDTc3Zi85A4k9PAiHUG3uSUWs63xgyateTmosOi4djcT2kdHDuGGUi5APqHzBj_mmp1UKHPmDnS6u3vyfMyVsY_Srn_Z2RkPWTvBVBSIezbM1dQIi7Nae2M457pN2KZblzDiDbjvnMP7qXwCHf30V-dzCnGlBrnevzshSR4PYqRN9_dGTue0_FHwk52v8p_tcthtg6C_fWySRS" alt="ChowkWire logo" class="h-14 w-auto object-contain rounded-sm">
+          <div class="hidden sm:flex flex-col border-l border-accent pl-gutter-md">
+            <span class="font-headline text-headline-sm text-pure-white">Contact ChowkWire</span>
+            <span class="font-body text-body-sm text-accent">Editorial Desk · Corrections · Academic Inquiries</span>
+          </div>
+        </a>
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="px-gutter-sm py-gutter-xs rounded border border-accent text-pure-white"><span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span></button>
+      </div>
+    </header>
+
+    <nav aria-label="Primary navigation" class="sticky top-0 z-40 bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg">
+        <ul class="hidden lg:flex items-center justify-between gap-gutter-sm py-gutter-sm">
+          <li><a href="../chowkwire_homepage/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md hover:text-light-primary">Home</a></li>
+          <li><a href="../chowkwire_latest_news/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md hover:text-light-primary">Latest News</a></li>
+          <li><a href="../chowkwire_research_paper_directory/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-secondary dark:text-dark-secondary">Research Papers</a></li>
+          <li><a href="../chowkwire_about_us/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md hover:text-light-primary">About Us</a></li>
+          <li><a href="#contact" aria-current="page" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary">Contact Us</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main id="contact" class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <section class="lg:col-span-7 bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-lg">
+        <div>
+          <h1 class="font-display text-headline-xl-mobile lg:text-headline-xl text-balance">Send an Editorial or Academic Inquiry</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">For news tips, right-of-reply requests, or law review partnerships.</p>
+        </div>
+        <form onsubmit="event.preventDefault(); document.getElementById(&#39;contact-ok&#39;).classList.remove(&#39;hidden&#39;);" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md">Full Name *</span><input type="text" required class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded"></label>
+            <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md">Email Address *</span><input type="email" required class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded"></label>
+          </div>
+          <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md">Department</span><select class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded"><option>Editorial &amp; News Desk</option><option>Law Review &amp; Student Submissions</option><option>Corrections &amp; Fact-Check</option><option>Press &amp; Institutional Partnerships</option></select></label>
+          <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md">Message *</span><textarea rows="4" required class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded"></textarea></label>
+          <button type="submit" class="self-start px-gutter-xl py-gutter-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded font-label text-label-lg hover:opacity-90">Send Message</button>
+          <p id="contact-ok" class="hidden font-label text-label-md text-success">Thank you. Your inquiry has been logged for the ChowkWire Editorial Desk.</p>
+        </form>
+      </section>
+
+      <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant border-t-2 border-t-accent rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+            <span class="font-label text-label-sm uppercase tracking-wider text-on-accent-container dark:text-accent">Founder Direct Contact</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Manish Kumar · Founder, ChowkWire</h2>
+          </div>
+          <div class="flex flex-col gap-gutter-sm font-body text-body-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Official ChowkWire Email</span>
+              <a href="mailto:chowkwire@gmail.com" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary hover:underline">chowkwire@gmail.com</a>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Founder Personal Email</span>
+              <a href="mailto:py5733823@gmail.com" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">py5733823@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md">Newsroom &amp; Desks</h2>
+          <div class="flex flex-col gap-gutter-sm font-body text-body-sm">
+            <div>
+              <span class="font-label text-label-sm block">Editorial Desk</span>
+              <div class="flex flex-wrap items-center gap-gutter-xs font-mono text-mono-sm text-light-primary dark:text-dark-primary">
+                <a href="mailto:editorial@chowkwire.in" class="hover:underline">editorial@chowkwire.in</a>
+                <span class="text-light-outline-variant dark:text-dark-outline-variant" aria-hidden="true">·</span>
+                <a href="mailto:py5733823@gmail.com" class="hover:underline">py5733823@gmail.com</a>
+              </div>
+            </div>
+            <div><span class="font-label text-label-sm block">Law Review Submissions</span><a href="mailto:chowkwire@gmail.com" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">chowkwire@gmail.com</a></div>
+            <div><span class="font-label text-label-sm block">Corrections &amp; Ombudsman</span><a href="mailto:chowkwire@gmail.com" class="font-mono text-mono-sm hover:underline">chowkwire@gmail.com</a></div>
+            <div><span class="font-label text-label-sm block">Editorial Office</span><span>ChowkWire</span></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="bg-deep-maroon text-pure-white border-t-2 border-accent mt-auto">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex justify-between font-body text-body-sm text-warm-ivory opacity-85">
+        <span>© 2026 ChowkWire Media &amp; Legal Research Trust.</span>
+        <a href="../chowkwire_homepage/code.html" class="hover:text-accent">Homepage</a>
+      </div>
+    </footer>
+  </div>
+  <script>(function(){const h=document.documentElement,t=document.getElementById('theme-toggle'),i=document.getElementById('theme-icon');function a(d){if(d){h.classList.add('dark');i.textContent='light_mode'}else{h.classList.remove('dark');i.textContent='dark_mode'}}try{if(localStorage.getItem('chowkwire_theme')==='dark')a(true)}catch(e){}t.addEventListener('click',function(){const d=!h.classList.contains('dark');a(d);try{localStorage.setItem('chowkwire_theme',d?'dark':'light')}catch(e){}})})();</script>
+
+
+</body></html>

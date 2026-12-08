@@ -1,0 +1,30 @@
+CHOWKWIRE — BROWSER-READY PREVIEW
+
+ON YOUR MAC (NO GITHUB NEEDED)
+1. Unzip ChowkWire_Browser_Ready.zip.
+2. Open the extracted ChowkWire_Browser_Ready folder.
+3. Double-click index.html (or right-click > Open With > Google Chrome).
+4. Optional: open ALL_PAGES_PREVIEW.html for direct links to all 21 screens.
+5. Use the website's navigation to browse Home, Latest News, Legal News,
+   Research Papers, Submit Your Work, About Us, Contact Us and other screens.
+
+OPTIONAL GITHUB PAGES (PUBLIC WEBSITE)
+- Only upload if you want this preview to be PUBLIC. Any sample content is visible.
+- Upload index.html and all page folders in this folder to the ROOT of your
+  GitHub repository, with the folder structure intact.
+- GitHub repo Settings > Pages > Deploy from a branch > main > /(root) > Save.
+- Website URL (example): https://YOUR-USERNAME.github.io/REPO-NAME/
+
+WHAT WAS CHANGED
+- Fixed page hyperlinks exported by Stitch so they point to the actual page
+  folders inside this archive, and corrected page-changing demo navigation.
+- Added a root index.html that launches the existing homepage.
+- Left the original page designs and content intact.
+
+IMPORTANT LIMITATIONS
+- This is a STATIC DESIGN PREVIEW, not a live news publishing platform.
+- Forms, login, news publishing, PDF uploads and editorial actions do not yet
+  have a real backend. Do not put personal/real student data into sample forms.
+- Some fonts, photos and styling may need an internet connection, since the
+  original Stitch HTML references external Google-hosted resources.
+- Placeholder/social anchors or prototype controls may not do real actions.

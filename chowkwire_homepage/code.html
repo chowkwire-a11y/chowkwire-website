@@ -1,0 +1,932 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChowkWire — Independent Digital News &amp; Legal Research Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-maroon': '#4B0015',
+        'royal-purple': '#51246D',
+        'antique-gold': '#D5A45A',
+        'warm-ivory': '#FFF9F0',
+        'dark-charcoal': '#202020',
+        'pure-white': '#FFFFFF',
+        'accent': '#D5A45A',
+        'on-accent': '#291800',
+        'accent-container': '#FFEEDB',
+        'on-accent-container': '#442B00',
+        'success': '#1B6B3A',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6F2B',
+        'on-warning': '#060606',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#4B0015',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFECED',
+        'light-on-primary-container': '#400011',
+        'light-secondary': '#51246D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCECFF',
+        'light-on-secondary-container': '#30004B',
+        'light-surface': '#FFF9F0',
+        'light-surface-container-low': '#F6F0E7',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E7E2D9',
+        'light-on-surface': '#202020',
+        'light-on-surface-variant': '#494640',
+        'light-outline': '#7A776F',
+        'light-outline-variant': '#CBC6BD',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#400011',
+        'dark-primary-container': '#601023',
+        'dark-on-primary-container': '#FFD9DC',
+        'dark-secondary': '#E5B4FF',
+        'dark-on-secondary': '#30004B',
+        'dark-secondary-container': '#471A63',
+        'dark-on-secondary-container': '#F4D9FF',
+        'dark-surface': '#1D1B16',
+        'dark-surface-container-low': '#261819',
+        'dark-surface-container': '#32302A',
+        'dark-surface-container-high': '#3D2C2E',
+        'dark-on-surface': '#F6F0E7',
+        'dark-on-surface-variant': '#CBC6BD',
+        'dark-outline': '#949089',
+        'dark-outline-variant': '#494640',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 38s linear infinite;
+    }
+    .ticker-container:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Utility Top Bar -->
+    <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Monday, 07 Dec 2026</span>
+          <span class="hidden sm:inline" aria-hidden="true">|</span>
+          <span class="hidden sm:inline font-body text-body-sm" data-design-text-token="body-sm">Bhubaneswar · Independent News &amp; Legal Research</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden md:flex items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <a href="#social-x" class="font-label text-label-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change" aria-label="ChowkWire on X">X</a>
+            <span aria-hidden="true">·</span>
+            <a href="#social-linkedin" class="font-label text-label-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change" aria-label="ChowkWire on LinkedIn">LinkedIn</a>
+            <span aria-hidden="true">·</span>
+            <a href="#social-telegram" class="font-label text-label-sm hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change" aria-label="ChowkWire on Telegram">Telegram</a>
+          </div>
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+            <span id="theme-label" class="hidden sm:inline" data-design-text-token="label-sm">Dark Mode</span>
+          </button>
+          <a href="#newsletter" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+            <span data-design-text-token="label-sm">Subscribe</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Masthead -->
+    <header class="bg-deep-maroon text-pure-white border-b-2 border-accent">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-accent text-pure-white hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <a href="#home" class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvF3juuM6-2Eekl04rGUHOpjvQI1Y0dmxmu03RLTcQdQwDTc3Zi85A4k9PAiHUG3uSUWs63xgyateTmosOi4djcT2kdHDuGGUi5APqHzBj_mmp1UKHPmDnS6u3vyfMyVsY_Srn_Z2RkPWTvBVBSIezbM1dQIi7Nae2M457pN2KZblzDiDbjvnMP7qXwCHf30V-dzCnGlBrnevzshSR4PYqRN9_dGTue0_FHwk52v8p_tcthtg6C_fWySRS" alt="ChowkWire — Folded newspaper and Parliament emblem" class="h-14 sm:h-16 w-auto object-contain rounded-sm">
+            <div class="hidden sm:flex flex-col border-l border-accent pl-gutter-md">
+              <span class="font-headline text-headline-sm text-pure-white tracking-wide" data-design-text-token="headline-sm">The Public Square of Law &amp; Journalism</span>
+              <span class="font-body text-body-sm text-accent" data-design-text-token="body-sm">Daily Reporting · Peer-Reviewed Legal Scholarship</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+          <button id="search-toggle-btn" type="button" aria-label="Search news and research" class="inline-flex items-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-sm rounded border border-accent text-pure-white font-label text-label-md hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+            <span class="hidden md:inline" data-design-text-token="label-md">Search Archive</span>
+          </button>
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../chowkwire_submit_your_work/code.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-accent text-on-accent rounded font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_document</span>
+            <span data-design-text-token="label-lg">Submit Article</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Expandable Global Search Bar -->
+      <div id="global-search-bar" class="hidden border-t border-accent bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+          <div class="relative flex-1 flex items-center">
+            <span class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-[18px]" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" placeholder="Search headlines, Supreme Court cases, research titles, authors, or DOIs..." class="w-full pl-10 pr-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <select aria-label="Filter search scope" class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+              <option value="all">All Content</option>
+              <option value="news">Daily News</option>
+              <option value="research">Research Papers</option>
+              <option value="authors">Authors</option>
+            </select>
+            <button type="button" id="search-submit-btn" class="px-gutter-lg py-gutter-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded font-label text-label-lg">
+              <span data-design-text-token="label-lg">Search</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Main Navigation -->
+    <nav aria-label="Primary navigation" class="sticky top-0 z-40 bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg">
+        <ul class="hidden lg:flex items-center justify-between gap-gutter-sm py-gutter-sm overflow-x-auto">
+          <li><a href="#home" aria-current="page" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary border-b-2 border-light-primary dark:border-dark-primary whitespace-nowrap" data-design-text-token="label-md">Home</a></li>
+          <li><a href="../chowkwire_latest_news/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-md">Latest News</a></li>
+          <li class="relative group">
+            <a href="../chowkwire_legal_news/code.html" class="inline-flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Legal News</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+            </a>
+            <div class="hidden group-hover:block absolute left-0 top-full w-56 bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-sm z-50">
+              <a href="../chowkwire_legal_news/code.html" class="block px-gutter-sm py-gutter-xs rounded font-body text-body-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">Constitutional Law</a>
+              <a href="../chowkwire_legal_news/code.html" class="block px-gutter-sm py-gutter-xs rounded font-body text-body-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">Criminal &amp; Civil Procedure</a>
+              <a href="../chowkwire_legal_news/code.html" class="block px-gutter-sm py-gutter-xs rounded font-body text-body-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">Legislative Reviews</a>
+            </div>
+          </li>
+          <li><a href="../chowkwire_legal_news/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-md">Supreme Court &amp; High Courts</a></li>
+          <li><a href="../chowkwire_research_paper_directory/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-secondary dark:text-dark-secondary hover:opacity-80 whitespace-nowrap transition-opacity duration-state-change" data-design-text-token="label-md">Research Papers</a></li>
+          <li><a href="../chowkwire_research_paper_directory/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-md">Journal Articles</a></li>
+          <li><a href="../chowkwire_research_paper_directory/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-md">Student Blogs</a></li>
+          <li><a href="../chowkwire_author_profile_publication_history/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-md">Authors &amp; Contributors</a></li>
+          <li><a href="../chowkwire_submit_your_work/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary whitespace-nowrap" data-design-text-token="label-md">Submit Your Work</a></li>
+          <li><a href="../chowkwire_about_us/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-md">About Us</a></li>
+          <li><a href="../chowkwire_contact_us/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-md">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu-drawer" class="hidden lg:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container px-gutter-md py-gutter-md">
+        <ul class="grid grid-cols-2 gap-gutter-sm">
+          <li><a href="#home" class="block py-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary">Home</a></li>
+          <li><a href="../chowkwire_latest_news/code.html" class="block py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Latest News</a></li>
+          <li><a href="../chowkwire_legal_news/code.html" class="block py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Legal News</a></li>
+          <li><a href="../chowkwire_legal_news/code.html" class="block py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface">SC &amp; High Courts</a></li>
+          <li><a href="../chowkwire_research_paper_directory/code.html" class="block py-gutter-xs font-label text-label-md text-light-secondary dark:text-dark-secondary">Research Papers</a></li>
+          <li><a href="../chowkwire_research_paper_directory/code.html" class="block py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Journal Articles</a></li>
+          <li><a href="../chowkwire_research_paper_directory/code.html" class="block py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Student Blogs</a></li>
+          <li><a href="../chowkwire_author_profile_publication_history/code.html" class="block py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Authors</a></li>
+          <li><a href="../chowkwire_submit_your_work/code.html" class="block py-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary">Submit Your Work</a></li>
+          <li><a href="../chowkwire_login_registration/code.html" class="block py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Sign In / Register</a></li>
+          <li><a href="../chowkwire_about_us/code.html" class="block py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface">About Us</a></li>
+          <li><a href="../chowkwire_contact_us/code.html" class="block py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Contact Us</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Breaking News Ticker -->
+    <div class="bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xs flex items-center gap-gutter-md overflow-hidden">
+        <!-- COMPONENT: badge-status-breaking -->
+        <span data-component-id="badge-status-breaking" data-component-type="badge" data-component-variant="error" role="status" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-error text-on-error font-label text-label-sm uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-pure-white" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">Breaking</span>
+        </span>
+        <div class="ticker-container flex-1 overflow-hidden">
+          <div class="ticker-track flex items-center gap-gutter-xl">
+            <a href="../chowkwire_news_article_detail/code.html" class="font-label text-label-md hover:underline whitespace-nowrap">Constitution Bench reserves verdict on Electoral Tribunal autonomy and judicial appointments</a>
+            <span class="text-light-primary dark:text-dark-primary" aria-hidden="true">◆</span>
+            <a href="../chowkwire_latest_news/code.html" class="font-label text-label-md hover:underline whitespace-nowrap">Lok Sabha introduces Digital Competition &amp; Platform Accountability Amendment Bill, 2026</a>
+            <span class="text-light-primary dark:text-dark-primary" aria-hidden="true">◆</span>
+            <a href="../chowkwire_legal_news/code.html" class="font-label text-label-md hover:underline whitespace-nowrap">Delhi High Court issues landmark guidelines on AI-generated evidence admissibility in civil trials</a>
+            <span class="text-light-primary dark:text-dark-primary" aria-hidden="true">◆</span>
+            <a href="../chowkwire_submit_your_work/code.html" class="font-label text-label-md hover:underline whitespace-nowrap">Call for Papers: ChowkWire Winter Law Review Issue IV closes 20 Dec 2026</a>
+            <span class="text-light-primary dark:text-dark-primary" aria-hidden="true">◆</span>
+            <a href="../chowkwire_news_article_detail/code.html" class="font-label text-label-md hover:underline whitespace-nowrap">Constitution Bench reserves verdict on Electoral Tribunal autonomy and judicial appointments</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="home" class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-section">
+
+      <!-- Section 1: Lead Featured Story + 4 Trending Stories -->
+      <section aria-labelledby="lead-story-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Large Featured Breaking News Article (8 columns) -->
+        <article id="lead-story" class="lg:col-span-8 flex flex-col bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded overflow-hidden">
+          <div class="relative aspect-video w-full overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAoMOxz6jrPl7p4xS3TpmdFg3lAhuwB6vS7TrBiuE3ePPKMHDMq3L984YUdkIEo-DNCxsHTCdK7kmodYAc47iwdUzA3SAj5PuNcbPDfG8KFYPISDEA5d_MVP_7vOf2T8Fgt7pJ9glcUWGZnKrPRzYzX7LSyf2t75UxcYkipDJWI0Dk00tmojytx7OUYGmAol-NbpjkpjIlry_Fgui37_Z-IxHToq1YwgeSZYO_rl9EdaBTNK6UredDZoN-0fw" alt="Supreme Court of India dome and sandstone colonnade in New Delhi" class="w-full h-full object-cover">
+          </div>
+          <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Supreme Court</span>
+                  <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Constitutional Bench</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">7 min read</span>
+              </div>
+              <h1 id="lead-story-heading" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
+                Supreme Court Reserves Verdict on Statutory Tribunal Independence and Executive Oversight
+              </h1>
+              <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                A five-judge Constitution Bench examined whether administrative control over appellate tribunals compromises the basic structure doctrine of judicial independence under Articles 323A and 323B.
+              </p>
+            </div>
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <a href="../chowkwire_author_profile_publication_history/code.html" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:underline" data-design-text-token="label-lg">Ananya Deshmukh</a>
+                <span aria-hidden="true">·</span>
+                <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">07 Dec 2026, 09:45 IST</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" onclick="shareItem(&#39;Supreme Court Reserves Verdict on Statutory Tribunal Independence&#39;)" aria-label="Share lead story" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-dark-primary font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                  <span data-design-text-token="label-md">Share</span>
+                </button>
+                <a href="../chowkwire_news_article_detail/code.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                  <span data-design-text-token="label-md">Read Full Report</span>
+                </a>
+              </div>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Four Smaller Trending News Stories (4 columns) -->
+        <aside aria-labelledby="trending-heading" class="lg:col-span-4 flex flex-col justify-between bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant border-t-2 border-t-accent rounded p-gutter-lg gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+            <h2 id="trending-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Trending Dispatches</h2>
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Live Desk</span>
+          </div>
+          <div class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant flex-1 justify-between">
+            <article class="py-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary">National &amp; Politics</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4 min read</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface text-balance hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+                <a href="../chowkwire_news_article_detail/code.html">Parliamentary Standing Committee Submits Report on Digital Competition Bill</a>
+              </h3>
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-body text-body-sm">Vikramaditya Rao · 07 Dec 2026</span>
+                <button type="button" onclick="shareItem(&#39;Parliamentary Standing Committee Report&#39;)" aria-label="Share story" class="hover:text-light-primary dark:hover:text-dark-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="py-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary dark:text-dark-secondary">Legal Explainer</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">6 min read</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+                <a href="../chowkwire_news_article_detail/code.html">How the New Criminal Procedure Rules Reshape Electronic Summons</a>
+              </h3>
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-body text-body-sm">Meera Krishnan · 07 Dec 2026</span>
+                <button type="button" onclick="shareItem(&#39;Electronic Summons Explainer&#39;)" aria-label="Share story" class="hover:text-light-primary dark:hover:text-dark-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="py-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary">High Courts</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">5 min read</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+                <a href="../chowkwire_legal_news/code.html">Bombay High Court Clarifies Intermediary Safe Harbour for Financial Apps</a>
+              </h3>
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-body text-body-sm">Siddharth Kulkarni · 06 Dec 2026</span>
+                <button type="button" onclick="shareItem(&#39;Bombay HC Safe Harbour Ruling&#39;)" aria-label="Share story" class="hover:text-light-primary dark:hover:text-dark-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="pt-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary">Business &amp; Economy</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4 min read</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+                <a href="../chowkwire_latest_news/code.html">RBI Monetary Policy Committee Holds Repo Rate Steady Amid Core Inflation Watch</a>
+              </h3>
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-body text-body-sm">Nandini Subramanian · 06 Dec 2026</span>
+                <button type="button" onclick="shareItem(&#39;RBI Monetary Policy Update&#39;)" aria-label="Share story" class="hover:text-light-primary dark:hover:text-dark-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Section 2: Latest News Grid (National, Legal, Economy) -->
+      <section id="latest-news" aria-labelledby="latest-news-heading" class="flex flex-col gap-gutter-lg pt-gutter-lg border-t-2 border-accent">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 id="latest-news-heading" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Latest News &amp; National Affairs</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Daily verified reporting across politics, policy, courts, and the economy.</p>
+          </div>
+          <a href="../chowkwire_latest_news/code.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+            <span data-design-text-token="label-lg">View All Dispatches</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Card 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded overflow-hidden hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <div class="aspect-video w-full overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVUz-FH26SGbKPbYtJiofaFMZ4ca7TcjJZmTeDQyycGZtpmK-EzescSkZw7koyxe2sc715V7E9rsWi1IiKM3SPG_hSShnXY4AIWF37R59rz8IgPdDMxBhpT11H3qtDIUvUgr60XqaaXkIxKiMh0TPii5tlmCtYLDHSyYouoH3f6gWokWTLWAFVJvZohQT5zdFBQlsBcAwh9VAzNAHjCfljGa5zgmqW3X6szehNSpZSXp0hsVsgp9VsuDa1wHMeVQ" alt="Indian Parliament House exterior in New Delhi" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">National &amp; Politics</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 min read</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-sm">Winter Session Opens With Debate on Federal Fiscal Transfers and Finance Commission Norms</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">State finance ministers urged clearer statutory timelines for devolution formula revisions during Tuesday&#39;s floor debate.</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Vikramaditya Rao</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">07 Dec 2026</span>
+                </div>
+                <button type="button" onclick="shareItem(&#39;Winter Session Fiscal Debate&#39;)" aria-label="Share story" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded overflow-hidden hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <div class="aspect-video w-full overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4ZMhBjUbZT-48Ph_AmZjTpdSM-a_HatRFX3YuXBjt-TIB9njtuv03ypo-ljQB5qF3wzcPp45TZTNFbCa6Kd6eDFfe4PqbfmXY5b56T8hAdm_GpPgwY5UkyKXfw9xn14zIr3F3BV_iKZBOYAQDJbaxGQUTJflLADQmvw7ogxeZTGg1VryGL2kKPsVO_W9k_UMFAlNftXdKxXwUnUTOTWSbrGejaY7UBdRdJbFJOeBbVCaLmBpmGt_xwtL6I2xXKg" alt="Legal scholar desk with law volumes and laptop" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary dark:text-dark-secondary" data-design-text-token="label-sm">Legal Explainers</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6 min read</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-sm">Consent Managers Under the DPDP Rules: What Citizens and Startups Must Know</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">A clause-by-clause breakdown of fiduciary duties, breach notification windows, and Data Protection Board appeals.</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Meera Krishnan</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">06 Dec 2026</span>
+                </div>
+                <button type="button" onclick="shareItem(&#39;Consent Managers Under DPDP Rules&#39;)" aria-label="Share story" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded overflow-hidden hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <div class="aspect-video w-full overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiVec_9EFMiKeswEKlfBeSDfjtpfzjBLILgLC7S7bw26qEsG_vfWHA4-9hmqbuXxKhbfY3kUHV9ziQ2NE8Bl_H3pfPkSgJoaZYgzJH_0X5Qc-xWYos6YeWFFKVpLqha_016dxTPSuFRxkVbG8qFmBglZ2Ilcd2Wc5gpADFONq9g2bxJtxzDqdAY34NBSUt8XQWPLEtoB5nrh47pyp3MsMUy5eFCqk8TCFg8OgpllGXjL7b_lWlZQX6bQ" alt="Historic Indian High Court sandstone colonnade" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">High Courts</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 min read</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-sm">Madras High Court Directs Uniform Legal Aid Protocols for Undertrial Prisoners</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">District legal services authorities must file quarterly bail-review compliance affidavits starting January 2027.</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Siddharth Kulkarni</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">06 Dec 2026</span>
+                </div>
+                <button type="button" onclick="shareItem(&#39;Madras HC Legal Aid Protocols&#39;)" aria-label="Share story" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded overflow-hidden hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <div class="aspect-video w-full overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDOpU-MYOOmiCUk_T7YV7bbZS1OFGO6nSWr4mRdRV4w56hM0jQ3Wk7ve-LmizIZC34ncwGYJa38AyjfiJSm2IibIsXMYmNhxZi9mD-Hs4qDD3XUFrW8ii56oBorsB_g_6blllR_OftYNzQUy66snRsrIaT3xYas9o7jAh1jnBfY0rRj6c3eLW1xwRa7Cs_rBLnc8QCOH8jSMsk7Dq3crGXXpU9ehpidCYtyBGd41Wb42a2-_6GEjzu__oO" alt="Mumbai financial district and Reserve Bank building at dusk" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Business &amp; Economy</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 min read</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-sm">SEBI Tightens Algorithmic Trading Disclosure Norms for Domestic Institutional Funds</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">New circular mandates real-time audit trails and stress-testing logs for high-frequency order routing.</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Nandini Subramanian</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">05 Dec 2026</span>
+                </div>
+                <button type="button" onclick="shareItem(&#39;SEBI Algorithmic Trading Norms&#39;)" aria-label="Share story" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded overflow-hidden hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <div class="aspect-video w-full overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDixcSt6sMOVS7_dHkAykw3idHaky-_Gvof7zCzTynD7yT1VOGh37ThsvW-aO0_GE4PJKUbCfAWG3NVSjFhkaSM_qe6npQLH6kemdHyfzGZy2ikQDUjAGQQxdY-EWq9qQgwsKPos7F0KWFmUJKO0JZsdE_5yD53KbL2Ru0fW4ILhuTjLh48MzeMsSGK058FPVDuFTQpnqVBh5lJ2A2SENu-wdRHPt-0Oa5KSeyxjzX9xtiFjfaCiviYgEwB" alt="Solar panels beside green agricultural fields in India" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Government Policies</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 min read</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-sm">Carbon Credit Trading Scheme Enters Compliance Phase Across Eight Heavy Industries</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">Bureau of Energy Efficiency publishes baseline emission intensity targets for steel, cement, and aluminium plants.</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Rohan Chatterjee</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">05 Dec 2026</span>
+                </div>
+                <button type="button" onclick="shareItem(&#39;Carbon Credit Trading Scheme&#39;)" aria-label="Share story" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded overflow-hidden hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <div class="aspect-video w-full overflow-hidden bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAoMOxz6jrPl7p4xS3TpmdFg3lAhuwB6vS7TrBiuE3ePPKMHDMq3L984YUdkIEo-DNCxsHTCdK7kmodYAc47iwdUzA3SAj5PuNcbPDfG8KFYPISDEA5d_MVP_7vOf2T8Fgt7pJ9glcUWGZnKrPRzYzX7LSyf2t75UxcYkipDJWI0Dk00tmojytx7OUYGmAol-NbpjkpjIlry_Fgui37_Z-IxHToq1YwgeSZYO_rl9EdaBTNK6UredDZoN-0fw" alt="Supreme Court of India colonnade" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-lg flex flex-col flex-1 justify-between gap-gutter-md">
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Education &amp; Law</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 min read</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-sm">Bar Council Proposes Revised Clinical Legal Aid Credits for Final-Year LL.B. Students</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">Draft curriculum guidelines expand supervised district court appearances and mediation clinic hours.</p>
+              </header>
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Ananya Deshmukh</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">04 Dec 2026</span>
+                </div>
+                <button type="button" onclick="shareItem(&#39;Bar Council Clinical Legal Aid&#39;)" aria-label="Share story" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                </button>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3: Courts Docket + Editor's Picks & Most Read -->
+      <section id="courts" aria-labelledby="courts-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg pt-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <!-- Supreme Court & High Court Judgments (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-lg">
+          <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+            <h2 id="courts-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Supreme Court &amp; High Court Updates</h2>
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary dark:text-dark-secondary">Case Digest</span>
+          </div>
+          <div class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <article class="py-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">W.P.(C) No. 1142/2026 · Supreme Court</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">07 Dec 2026</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Right to Reasoned Orders Extends to Automated Tax Penalty Notices, Bench Holds</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Division Bench quashed template-generated assessment orders lacking personal hearing records.</p>
+            </article>
+            <article class="py-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">FAO(OS) 89/2026 · Delhi High Court</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">06 Dec 2026</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Emergency Arbitrator Awards Enforceable Under Section 17(2) Without Fresh Suit</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Commercial Division clarifies parity between institutional emergency relief and domestic interim orders.</p>
+            </article>
+            <article class="pt-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">W.P. 2401/2026 · Karnataka High Court</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">05 Dec 2026</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">Municipal Heritage Conservation Zones Require Public Consultation Prior to Rezoning</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Court stays commercial redevelopment permits pending statutory heritage impact assessment.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Most Read Stories & Editor's Picks (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-lg">
+          <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Most Read &amp; Editor&#39;s Picks</h2>
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary">This Week</span>
+          </div>
+          <ol class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <li class="py-gutter-sm flex items-start gap-gutter-md">
+              <span class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">1</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <a href="../chowkwire_news_article_detail/code.html" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">Supreme Court Reserves Verdict on Statutory Tribunal Independence</a>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ananya Deshmukh · 7 min read</span>
+              </div>
+            </li>
+            <li class="py-gutter-sm flex items-start gap-gutter-md">
+              <span class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">2</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <a href="../chowkwire_news_article_detail/code.html" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">Consent Managers Under the DPDP Rules: A Clause-by-Clause Guide</a>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Meera Krishnan · 6 min read</span>
+              </div>
+            </li>
+            <li class="py-gutter-sm flex items-start gap-gutter-md">
+              <span class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">3</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <a href="../chowkwire_research_paper_detail_pdf_preview/code.html" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">Editor&#39;s Pick: Federalism and GST Compensation Disputes After 2026</a>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Kabir Malhotra · 8 min read</span>
+              </div>
+            </li>
+            <li class="pt-gutter-sm flex items-start gap-gutter-md">
+              <span class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">4</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <a href="../chowkwire_news_article_detail/code.html" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">How Electronic Summons Reshape Criminal Procedure Compliance</a>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Siddharth Kulkarni · 5 min read</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Section 4: Academic Legal Research Portal & Student Writers Spotlight -->
+      <section id="research-papers" aria-labelledby="research-heading" class="flex flex-col gap-gutter-lg pt-gutter-lg border-t-2 border-light-secondary dark:border-dark-secondary">
+        <div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
+          <div>
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary dark:text-dark-secondary">ChowkWire Law Review &amp; Research Portal</span>
+            <h2 id="research-heading" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Featured Research Papers &amp; Journal Articles</h2>
+          </div>
+          <a href="../chowkwire_research_paper_directory/code.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-secondary dark:text-dark-secondary hover:underline">
+            <span data-design-text-token="label-lg">Browse Research Archive</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Research Paper 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant border-t-2 border-t-light-secondary dark:border-t-dark-secondary rounded p-gutter-lg gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary dark:text-dark-secondary" data-design-text-token="label-sm">Research Paper</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">CW-RES-2026-041</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-sm">
+                <a href="../chowkwire_research_paper_detail_pdf_preview/code.html" class="hover:text-light-secondary dark:hover:text-dark-secondary">Algorithmic Bail Assessments and Article 21 Due Process Guarantees in India</a>
+              </h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Raghavendra Iyer · NLSIU Bengaluru</p>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Evaluates constitutional safeguards against opaque predictive risk-scoring models in pre-trial detention hearings.
+            </p>
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">04 Dec 2026</span>
+              <div class="flex items-center gap-gutter-sm">
+                <a href="../chowkwire_research_paper_detail_pdf_preview/code.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded font-label text-label-md hover:opacity-90">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">picture_as_pdf</span>
+                  <span data-design-text-token="label-md">PDF</span>
+                </a>
+                <button type="button" onclick="copyCitation(&#39;Iyer, R. (2026). Algorithmic Bail Assessments. ChowkWire Law Review, CW-RES-2026-041.&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface rounded font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">format_quote</span>
+                  <span data-design-text-token="label-md">Cite</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Research Paper 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant border-t-2 border-t-light-secondary dark:border-t-dark-secondary rounded p-gutter-lg gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary dark:text-dark-secondary" data-design-text-token="label-sm">Journal Article</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">CW-JRN-2026-019</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-sm">
+                <a href="../chowkwire_research_paper_detail_pdf_preview/code.html" class="hover:text-light-secondary dark:hover:text-dark-secondary">Cross-Border Insolvency Protocols and the UNCITRAL Model Law Adaptation</a>
+              </h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">Dr. Kavita Menon · Faculty of Law, University of Delhi</p>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Analyses Draft Part Z of the Insolvency and Bankruptcy Code and judicial comity across COMI determinations.
+            </p>
+            <footer class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">01 Dec 2026</span>
+              <div class="flex items-center gap-gutter-sm">
+                <a href="../chowkwire_research_paper_detail_pdf_preview/code.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container rounded font-label text-label-md hover:opacity-90">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">picture_as_pdf</span>
+                  <span data-design-text-token="label-md">PDF</span>
+                </a>
+                <button type="button" onclick="copyCitation(&#39;Menon, K. (2026). Cross-Border Insolvency Protocols. ChowkWire Law Review, CW-JRN-2026-019.&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface rounded font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">format_quote</span>
+                  <span data-design-text-token="label-md">Cite</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Student Writers Spotlight Card -->
+          <article id="submit-work" class="h-full flex flex-col justify-between bg-light-secondary dark:bg-dark-secondary-container text-light-on-secondary dark:text-dark-on-secondary-container rounded p-gutter-lg gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase tracking-wider text-accent">Student Writers Spotlight</span>
+              <h3 class="font-headline text-headline-md text-balance" data-design-text-token="headline-md">Publish Your Legal Research &amp; Case Comments</h3>
+              <p class="font-body text-body-md opacity-90 text-pretty" data-design-text-token="body-md">
+                Law students and researchers from recognized universities can submit manuscripts, case analyses, and legislative reviews for editorial review and permanent DOI-style archival.
+              </p>
+              <div class="pt-gutter-sm border-t border-accent flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase tracking-wider text-accent">Featured Student Contributor</span>
+                <span class="font-label text-label-md">Kabir Malhotra · NLU Delhi (4th Year B.A., LL.B.)</span>
+                <span class="font-body text-body-sm opacity-85">“Federalism and GST Compensation Disputes”</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+              <a href="../chowkwire_submit_your_work/code.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-accent text-on-accent rounded font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                <span data-design-text-token="label-lg">Submit Manuscript</span>
+              </a>
+              <a href="../chowkwire_author_publication_guidelines/code.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm border border-accent text-pure-white rounded font-label text-label-md hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+                <span>Author Guidelines</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 5: Newsletter Subscription -->
+      <section id="newsletter" aria-labelledby="newsletter-heading" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant border-l-4 border-l-accent rounded p-gutter-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-xl">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary">Daily Morning Brief &amp; Weekly Law Digest</span>
+          <h2 id="newsletter-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Receive Verified Court Dispatches and New Research</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Curated by the ChowkWire Editorial Desk at 07:30 IST. Zero spam, unsubscribe anytime.</p>
+        </div>
+        <form onsubmit="handleNewsletter(event)" class="w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input id="newsletter-email" type="email" required placeholder="you@university.edu.in" class="w-full sm:w-72 px-gutter-md py-gutter-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <button type="submit" class="px-gutter-lg py-gutter-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Subscribe to Daily Brief</span>
+          </button>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-deep-maroon text-pure-white border-t-2 border-accent mt-auto">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-headline text-headline-md text-pure-white">ChowkWire</span>
+          <p class="font-body text-body-sm text-warm-ivory opacity-85 text-pretty">
+            An independent Indian digital news organization and academic legal research publishing portal dedicated to accurate reporting and student scholarship.
+          </p>
+          <span class="font-mono text-mono-sm text-accent">editorial@chowkwire.in</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-accent">News &amp; Courts</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm">
+            <li><a href="../chowkwire_latest_news/code.html" class="hover:text-accent transition-colors duration-state-change">Latest News</a></li>
+            <li><a href="../chowkwire_legal_news/code.html" class="hover:text-accent transition-colors duration-state-change">Supreme Court Updates</a></li>
+            <li><a href="../chowkwire_legal_news/code.html" class="hover:text-accent transition-colors duration-state-change">High Court Judgments</a></li>
+            <li><a href="../chowkwire_news_article_detail/code.html" class="hover:text-accent transition-colors duration-state-change">Legal Explainers</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-accent">Academic Portal</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm">
+            <li><a href="../chowkwire_research_paper_directory/code.html" class="hover:text-accent transition-colors duration-state-change">Research Papers</a></li>
+            <li><a href="../chowkwire_author_publication_guidelines/code.html" class="hover:text-accent transition-colors duration-state-change">Author Publication Guidelines</a></li>
+            <li><a href="../chowkwire_student_contributor_dashboard/code.html" class="hover:text-accent transition-colors duration-state-change">Student Dashboard</a></li>
+            <li><a href="../chowkwire_submit_your_work/code.html" class="hover:text-accent transition-colors duration-state-change">Submit Your Work</a></li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-accent">Governance &amp; Portals</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm">
+            <li><a href="../chowkwire_about_us/code.html" class="hover:text-accent transition-colors duration-state-change">About ChowkWire</a></li>
+            <li><a href="../chowkwire_contact_us/code.html" class="hover:text-accent transition-colors duration-state-change">Contact Us</a></li>
+            <li><a href="../chowkwire_login_registration/code.html" class="hover:text-accent transition-colors duration-state-change">Sign In / Register</a></li>
+            <li><a href="../chowkwire_admin_dashboard/code.html" class="hover:text-accent transition-colors duration-state-change">Admin &amp; Editorial Portal</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-accent">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm font-body text-body-sm text-warm-ivory opacity-85">
+          <span>© 2026 ChowkWire Media &amp; Legal Research Trust. All rights reserved.</span>
+          <span>ChowkWire · Independent Journalism &amp; Law Review</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg right-gutter-lg z-50 px-gutter-lg py-gutter-sm rounded bg-dark-charcoal text-pure-white border border-accent font-label text-label-md">
+      <span id="toast-message"></span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isDark) {
+        if (isDark) {
+          html.classList.add('dark');
+          themeIcon.textContent = 'light_mode';
+          if (themeLabel) themeLabel.textContent = 'Light Mode';
+        } else {
+          html.classList.remove('dark');
+          themeIcon.textContent = 'dark_mode';
+          if (themeLabel) themeLabel.textContent = 'Dark Mode';
+        }
+      }
+
+      try {
+        const saved = localStorage.getItem('chowkwire_theme');
+        if (saved === 'dark') applyTheme(true);
+      } catch (e) {}
+
+      themeToggle.addEventListener('click', function () {
+        const isDark = !html.classList.contains('dark');
+        applyTheme(isDark);
+        try {
+          localStorage.setItem('chowkwire_theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+      mobileMenuBtn.addEventListener('click', function () {
+        const isHidden = mobileMenuDrawer.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      const searchToggleBtn = document.getElementById('search-toggle-btn');
+      const globalSearchBar = document.getElementById('global-search-bar');
+      const globalSearchInput = document.getElementById('global-search-input');
+      searchToggleBtn.addEventListener('click', function () {
+        const isHidden = globalSearchBar.classList.toggle('hidden');
+        if (!isHidden) globalSearchInput.focus();
+      });
+
+      document.getElementById('search-submit-btn').addEventListener('click', function () {
+        const q = globalSearchInput.value.trim();
+        showToast(q ? 'Searching ChowkWire archive for "' + q + '"...' : 'Enter a headline, case name, or author to search.');
+      });
+    })();
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__cwToastTimer);
+      window.__cwToastTimer = setTimeout(function () {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    function shareItem(title) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.href).catch(function () {});
+      }
+      showToast('Share link copied for: ' + title);
+    }
+
+    function copyCitation(citation) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(citation).catch(function () {});
+      }
+      showToast('Citation copied to clipboard');
+    }
+
+    function handleNewsletter(event) {
+      event.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      showToast('Subscribed ' + input.value + ' to the ChowkWire Morning Brief.');
+      input.value = '';
+    }
+  </script>
+
+
+</body></html>
