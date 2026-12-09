@@ -145,55 +145,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
-<!-- ChowkWire Live Date & Time -->
-<div id="chowkwire-live-clock" style="
-  background: #4b0018;
-  color: white;
-  padding: 9px 20px;
-  text-align: center;
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.4px;
-">
-  <span>INDIA | </span>
-  <span id="cw-date-time">Loading...</span>
-  <span> IST</span>
-</div>
-
-<script>
-  function updateChowkWireClock() {
-    const now = new Date();
-
-    const date = now.toLocaleDateString("en-IN", {
-      timeZone: "Asia/Kolkata",
-      weekday: "long",
-      day: "2-digit",
-      month: "long",
-      year: "numeric"
-    });
-
-    const time = now.toLocaleTimeString("en-IN", {
-      timeZone: "Asia/Kolkata",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
-    });
-
-    document.getElementById("cw-date-time").textContent =
-      date + " | " + time;
-  }
-
-  updateChowkWireClock();
-  setInterval(updateChowkWireClock, 1000);
-</script>
 
     <!-- Utility Top Bar -->
     <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
         <div class="flex items-center gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Monday, 07 Dec 2026</span>
+          <time id="cw-home-live-date" class="font-mono text-mono-sm tabular-nums" aria-label="Current date in India">Loading date...</time>
+          <span class="font-mono text-mono-sm" aria-hidden="true">·</span>
+          <time id="cw-home-live-time" class="font-mono text-mono-sm tabular-nums font-semibold" aria-label="Live time in India">Loading IST...</time>
           <span class="hidden sm:inline" aria-hidden="true">|</span>
           <span class="hidden sm:inline font-body text-body-sm" data-design-text-token="body-sm">Bhubaneswar · Independent News &amp; Legal Research</span>
         </div>
@@ -971,5 +930,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </script>
 
+
+
+  <script>
+    // Live India date/time (presentation only). News/article timestamps are separate.
+    (function () {
+      const dateNode = document.getElementById('cw-home-live-date');
+      const timeNode = document.getElementById('cw-home-live-time');
+      if (!dateNode || !timeNode) return;
+      const fmtDate = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+      });
+      const fmtTime = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      });
+      function updateHomeClock() {
+        const now = new Date();
+        dateNode.textContent = fmtDate.format(now);
+        timeNode.textContent = fmtTime.format(now) + ' IST';
+        dateNode.dateTime = now.toISOString();
+        timeNode.dateTime = now.toISOString();
+      }
+      updateHomeClock();
+      window.setInterval(updateHomeClock, 1000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) updateHomeClock();
+      });
+    })();
+  </script>
 
 </body></html>
