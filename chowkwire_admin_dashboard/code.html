@@ -142,6 +142,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="px-gutter-sm py-gutter-xs rounded-sm bg-accent text-on-accent font-label text-label-sm uppercase tracking-wider">Private Admin</span>
         </div>
         <div class="flex items-center gap-gutter-sm">
+          <div class="px-gutter-sm py-gutter-xs border border-accent rounded-sm text-right" aria-label="Current Indian Standard Time">
+            <time id="cw-live-clock" class="block font-mono text-mono-sm tabular-nums font-semibold text-pure-white" aria-label="Current time in India">Loading IST...</time>
+            <span id="cw-live-date" class="block text-[11px] text-warm-ivory">India · IST</span>
+          </div>
           <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-accent text-pure-white font-label text-label-sm">
             <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
           </button>
@@ -203,7 +207,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-xs">
             <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Published Today</span>
             <span class="font-headline text-headline-lg text-success tabular-nums">14</span>
-            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">07 Dec 2026</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Demo count · not live</span>
           </div>
           <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-xs">
             <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pending Submissions</span>
@@ -240,7 +244,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
-            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Recent Editorial Activity Log</h2>
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Recent Editorial Activity Log <span class="text-body-sm font-body font-normal opacity-75">(sample records)</span></h2>
             <ul class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant font-body text-body-sm">
               <li class="py-gutter-xs flex justify-between"><span>Approved CW-RES-2026-041 (R. Iyer)</span><span class="font-mono text-mono-sm tabular-nums">09:15 IST</span></li>
               <li class="py-gutter-xs flex justify-between"><span>Published CW-NEWS-2026-1084 (SC Bench)</span><span class="font-mono text-mono-sm tabular-nums">09:45 IST</span></li>
@@ -252,6 +256,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
+  <script>
+    // Live display clock only. Dashboard statistics and editorial activity remain demo data.
+    (function () {
+      const clock = document.getElementById('cw-live-clock');
+      const date = document.getElementById('cw-live-date');
+      if (!clock || !date) return;
+      const timeFormat = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      });
+      const dateFormat = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+      });
+      function updateClock() {
+        const now = new Date();
+        clock.textContent = timeFormat.format(now) + ' IST';
+        clock.dateTime = now.toISOString();
+        date.textContent = dateFormat.format(now);
+      }
+      updateClock();
+      window.setInterval(updateClock, 1000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) updateClock(); });
+    })();
+  </script>
   <script>
     (function () {
       const html = document.documentElement;
