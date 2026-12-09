@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
           </button>
           <a href="../chowkwire_homepage/code.html" class="flex items-center gap-gutter-md">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvF3juuM6-2Eekl04rGUHOpjvQI1Y0dmxmu03RLTcQdQwDTc3Zi85A4k9PAiHUG3uSUWs63xgyateTmosOi4djcT2kdHDuGGUi5APqHzBj_mmp1UKHPmDnS6u3vyfMyVsY_Srn_Z2RkPWTvBVBSIezbM1dQIi7Nae2M457pN2KZblzDiDbjvnMP7qXwCHf30V-dzCnGlBrnevzshSR4PYqRN9_dGTue0_FHwk52v8p_tcthtg6C_fWySRS" alt="ChowkWire logo" class="h-14 sm:h-16 w-auto object-contain rounded-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA041FFKMnBqG_v5jq11ryRcySXUeCV2yuccqsf004YQYpEXLLJQSwgQuTSQ-nkaOq4yKZ-_ybQNffcCedr_sPGCZ5ZdCAVX4-FzLHxFJsqOiG48dDi1dzK3t142BpwvNR-rBmiz-6J4PeIxaTbZ8RksRt7fJ-b9ubmbO-RofHNzYbJ5AiN7YFtAgSAO726HJETJZFxeY9oOzp8ADUSCI3Ild2AZi5f2Xeanhze05JjiFBe-ifGsktGU4ND" alt="ChowkWire logo" class="h-14 sm:h-16 w-auto object-contain rounded-sm">
             <div class="hidden sm:flex flex-col border-l border-accent pl-gutter-md">
               <span class="font-headline text-headline-sm text-pure-white tracking-wide">The Public Square of Law &amp; Journalism</span>
               <span class="font-body text-body-sm text-accent">Contributor &amp; Manuscript Submission Portal</span>
@@ -220,245 +220,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </header>
 
-      <!-- 5-Step Progress Indicator -->
-      <nav aria-label="Submission steps" class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm">
-        <button type="button" data-step-btn="1" onclick="goToStep(1)" class="step-pill flex items-center gap-gutter-xs p-gutter-sm rounded border border-light-primary dark:border-dark-primary bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
-          <span class="tabular-nums">1.</span><span>Author Info</span>
-        </button>
-        <button type="button" data-step-btn="2" onclick="goToStep(2)" class="step-pill flex items-center gap-gutter-xs p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
-          <span class="tabular-nums">2.</span><span>Publication</span>
-        </button>
-        <button type="button" data-step-btn="3" onclick="goToStep(3)" class="step-pill flex items-center gap-gutter-xs p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
-          <span class="tabular-nums">3.</span><span>Documents</span>
-        </button>
-        <button type="button" data-step-btn="4" onclick="goToStep(4)" class="step-pill flex items-center gap-gutter-xs p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
-          <span class="tabular-nums">4.</span><span>Declarations</span>
-        </button>
-        <button type="button" data-step-btn="5" onclick="goToStep(5)" class="step-pill col-span-2 sm:col-span-1 flex items-center gap-gutter-xs p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
-          <span class="tabular-nums">5.</span><span>Submit</span>
-        </button>
-      </nav>
-
-      <!-- Form Container -->
-      <form id="submission-form" onsubmit="handleSubmit(event)" class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-lg">
-
-        <!-- STEP 1: Author Information -->
-        <section id="step-1" class="step-panel flex flex-col gap-gutter-lg">
-          <div class="border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
-            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Step 1 — Author Information</h2>
-            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Provide your academic details as they should appear on the published byline.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md">Full Name *</span>
-              <input id="f-name" type="text" required placeholder="e.g., Aarav Sharma" class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md">
-            </label>
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md">Email Address *</span>
-              <input id="f-email" type="email" required placeholder="aarav.sharma@nludelhi.ac.in" class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md">
-            </label>
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md">University / College *</span>
-              <input id="f-uni" type="text" required placeholder="National Law University, Delhi" class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md">
-            </label>
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md">Course *</span>
-              <input id="f-course" type="text" required placeholder="B.A., LL.B. (Hons.) / LL.M." class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md">
-            </label>
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md">Academic Year *</span>
-              <select id="f-year" class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md">
-                <option>1st Year</option>
-                <option>2nd Year</option>
-                <option>3rd Year</option>
-                <option selected>4th Year</option>
-                <option>5th Year</option>
-                <option>LL.M. / Doctoral Researcher</option>
-              </select>
-            </label>
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md">Contact Number (Optional)</span>
-              <input type="tel" placeholder="+91 98XXX XXXXX" class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md">
-            </label>
-            <label class="md:col-span-2 flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md">Co-author Information (Optional)</span>
-              <input type="text" placeholder="Full Name, University, Email (if co-authored)" class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md">
-            </label>
-          </div>
-          <div class="flex justify-end pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
-            <button type="button" onclick="goToStep(2)" class="px-gutter-lg py-gutter-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded font-label text-label-lg hover:opacity-90">Next: Publication Info</button>
-          </div>
-        </section>
-
-        <!-- STEP 2: Publication Information -->
-        <section id="step-2" class="step-panel hidden flex-col gap-gutter-lg">
-          <div class="border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
-            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Step 2 — Publication Information</h2>
-            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Classify your manuscript and provide an academic abstract.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md">Publication Type *</span>
-              <select id="f-pub-type" class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md">
-                <option>Research Paper</option>
-                <option>Journal Article</option>
-                <option>Legal Blog</option>
-                <option>Case Comment</option>
-                <option>Case Analysis</option>
-                <option>Legislative Review</option>
-                <option>Legal Essay</option>
-                <option>Book Review</option>
-              </select>
-            </label>
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md">Subject / Category *</span>
-              <select id="f-subject" onchange="toggleCustomSubject()" class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md">
-                <option value="Constitutional Law">Constitutional Law</option>
-                <option value="Corporate &amp; Insolvency Law">Corporate &amp; Insolvency Law</option>
-                <option value="Technology &amp; Privacy Law">Technology &amp; Privacy Law</option>
-                <option value="Criminal Law &amp; Procedure">Criminal Law &amp; Procedure</option>
-                <option value="Environmental &amp; Energy Law">Environmental &amp; Energy Law</option>
-                <option value="Other">Other</option>
-              </select>
-            </label>
-            <label id="custom-subject-wrap" class="md:col-span-2 hidden flex-col gap-gutter-xs">
-              <span class="font-label text-label-md">Specify Custom Subject / Field *</span>
-              <input id="f-custom-subject" type="text" placeholder="e.g., International Arbitration, Maritime Law, Intellectual Property, Taxation" class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md">
-            </label>
-            <label class="md:col-span-2 flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md">Research Title *</span>
-              <input id="f-title" type="text" placeholder="Enter the full academic title of your manuscript" class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md">
-            </label>
-            <label class="md:col-span-2 flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md">Abstract (150–300 words) *</span>
-              <textarea id="f-abstract" rows="4" placeholder="Summarize your research question, methodology, and key findings..." class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md"></textarea>
-            </label>
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md">Keywords (comma-separated) *</span>
-              <input type="text" placeholder="Article 21, Bail Reform, Algorithmic Risk" class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md">
-            </label>
-            <label class="flex flex-col gap-gutter-xs">
-              <span class="font-label text-label-md">Short Author Biography *</span>
-              <input type="text" placeholder="2–3 lines on your academic focus and institution" class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md">
-            </label>
-          </div>
-          <div class="flex justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
-            <button type="button" onclick="goToStep(1)" class="px-gutter-md py-gutter-sm border border-light-outline-variant dark:border-dark-outline-variant rounded font-label text-label-lg">Back</button>
-            <button type="button" onclick="goToStep(3)" class="px-gutter-lg py-gutter-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded font-label text-label-lg">Next: Document Upload</button>
-          </div>
-        </section>
-
-        <!-- STEP 3: Document Upload -->
-        <section id="step-3" class="step-panel hidden flex-col gap-gutter-lg">
-          <div class="border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
-            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Step 3 — Document Upload</h2>
-            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Files are uploaded to private editorial storage (CHOWKWIRE/Research_Submissions/) and remain inaccessible to the public.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-            <label class="flex flex-col items-center justify-center p-gutter-xl border-2 border-dashed border-light-outline-variant dark:border-dark-outline-variant rounded bg-light-surface-container-low dark:bg-dark-surface-container-low cursor-pointer hover:border-light-secondary dark:hover:border-dark-secondary text-center gap-gutter-xs">
-              <span class="material-symbols-outlined text-[28px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">picture_as_pdf</span>
-              <span class="font-label text-label-lg">Upload PDF Manuscript *</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Max 15 MB · Anonymized copy preferred</span>
-              <input type="file" accept=".pdf" class="sr-only" onchange="document.getElementById(&#39;pdf-status&#39;).textContent = this.files[0] ? this.files[0].name : &#39;No file selected&#39;">
-              <span id="pdf-status" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">No file selected</span>
-            </label>
-            <label class="flex flex-col items-center justify-center p-gutter-xl border-2 border-dashed border-light-outline-variant dark:border-dark-outline-variant rounded bg-light-surface-container-low dark:bg-dark-surface-container-low cursor-pointer hover:border-light-secondary dark:hover:border-dark-secondary text-center gap-gutter-xs">
-              <span class="material-symbols-outlined text-[28px] text-light-primary dark:text-dark-primary" aria-hidden="true">description</span>
-              <span class="font-label text-label-lg">Upload DOCX (Editable) *</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">For editorial copyediting &amp; citation formatting</span>
-              <input type="file" accept=".doc,.docx" class="sr-only" onchange="document.getElementById(&#39;docx-status&#39;).textContent = this.files[0] ? this.files[0].name : &#39;No file selected&#39;">
-              <span id="docx-status" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">No file selected</span>
-            </label>
-          </div>
-          <label class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-md">Optional Supporting Files (Datasets, Annexures)</span>
-            <input type="file" multiple class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          </label>
-          <div class="flex justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
-            <button type="button" onclick="goToStep(2)" class="px-gutter-md py-gutter-sm border border-light-outline-variant dark:border-dark-outline-variant rounded font-label text-label-lg">Back</button>
-            <button type="button" onclick="goToStep(4)" class="px-gutter-lg py-gutter-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded font-label text-label-lg">Next: Declarations</button>
-          </div>
-        </section>
-
-        <!-- STEP 4: Declarations -->
-        <section id="step-4" class="step-panel hidden flex-col gap-gutter-lg">
-          <div class="border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
-            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Step 4 — Academic &amp; Editorial Declarations</h2>
-            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">All five declarations are mandatory before your manuscript enters the editorial review queue.</p>
-          </div>
-          <div class="flex flex-col gap-gutter-md">
-            <label class="flex items-start gap-gutter-sm cursor-pointer">
-              <input type="checkbox" required class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary">
-              <span class="font-body text-body-md"><strong>Originality Declaration:</strong> I confirm this manuscript is original, unpublished work and is not currently under simultaneous review elsewhere.</span>
-            </label>
-            <label class="flex items-start gap-gutter-sm cursor-pointer">
-              <input type="checkbox" required class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary">
-              <span class="font-body text-body-md"><strong>Plagiarism Declaration:</strong> All external sources, statutes, judgments, and AI-assisted tools (if any) have been duly attributed.</span>
-            </label>
-            <label class="flex items-start gap-gutter-sm cursor-pointer">
-              <input type="checkbox" required class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary">
-              <span class="font-body text-body-md"><strong>Copyright &amp; Publication Permission:</strong> Upon editorial acceptance, I grant ChowkWire non-exclusive rights to publish and archive the work.</span>
-            </label>
-            <label class="flex items-start gap-gutter-sm cursor-pointer">
-              <input type="checkbox" required class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary">
-              <span class="font-body text-body-md"><strong>Privacy Policy Consent:</strong> I consent to the processing of my academic contact details for editorial correspondence.</span>
-            </label>
-            <label class="flex items-start gap-gutter-sm cursor-pointer">
-              <input type="checkbox" required class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary">
-              <span class="font-body text-body-md"><strong>Editorial Policy Acceptance:</strong> I accept that editorial approval is required prior to public listing.</span>
-            </label>
-          </div>
-          <div class="flex justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
-            <button type="button" onclick="goToStep(3)" class="px-gutter-md py-gutter-sm border border-light-outline-variant dark:border-dark-outline-variant rounded font-label text-label-lg">Back</button>
-            <button type="button" onclick="goToStep(5)" class="px-gutter-lg py-gutter-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded font-label text-label-lg">Review &amp; Submit</button>
-          </div>
-        </section>
-
-        <!-- STEP 5: Submit & Confirmation -->
-        <section id="step-5" class="step-panel hidden flex-col gap-gutter-lg">
-          <div id="review-before-submit" class="flex flex-col gap-gutter-md">
-            <div class="border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
-              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Step 5 — Final Review &amp; Submit</h2>
-              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Confirm your submission details before sending to the ChowkWire Editorial Team.</p>
-            </div>
-            <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs font-body text-body-sm">
-              <span><strong>Author:</strong> <span id="rev-name">Aarav Sharma</span> (<span id="rev-uni">National Law University, Delhi</span>)</span>
-              <span><strong>Manuscript Type:</strong> <span id="rev-type">Research Paper</span> · <span id="rev-sub">Constitutional Law</span></span>
-              <span><strong>Title:</strong> <span id="rev-title">Pending title entry</span></span>
-            </div>
-            <div class="flex justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
-              <button type="button" onclick="goToStep(4)" class="px-gutter-md py-gutter-sm border border-light-outline-variant dark:border-dark-outline-variant rounded font-label text-label-lg">Back</button>
-              <button type="submit" class="px-gutter-xl py-gutter-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded font-label text-label-lg hover:opacity-90">Submit Publication</button>
-            </div>
-          </div>
-
-          <!-- Confirmation State -->
-          <div id="submission-confirmation" class="hidden flex-col gap-gutter-md p-gutter-lg rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-success">
-            <div class="flex items-center gap-gutter-sm text-success">
-              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">check_circle</span>
-              <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Manuscript Received</h3>
-            </div>
-            <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface">
-              Your submission has been received successfully and will be reviewed by the ChowkWire Editorial Team.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">
-              <div class="flex flex-col">
-                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Unique Submission ID</span>
-                <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">CW-SUB-2026-8492</span>
-              </div>
-              <div class="flex flex-col">
-                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Review Status</span>
-                <span class="font-label text-label-md text-light-secondary dark:text-dark-secondary">Submitted · Under Editorial Review</span>
-              </div>
-              <div class="flex flex-col">
-                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Confirmation Email</span>
-                <span>Dispatched to contributor inbox</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-      </form>
+      <!-- CHOWKWIRE: Real research manuscript submission portal -->
+<section id="live-research-submission" class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-xl" style="border-top:3px solid #D5A45A; padding:32px;">
+  <h2 class="font-headline text-headline-lg" style="margin:0 0 14px;">Submit your manuscript securely</h2>
+  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" style="line-height:1.7; margin-bottom:20px;">
+    ChowkWire accepts original legal research papers, journal articles, case comments and legal blogs for editorial consideration.
+    Continue to our official Google Form to enter author details and upload your manuscript.
+  </p>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSeDm5S3FIk59BfYcU96Vkb2l0N91pLYfDNDP92fJqHwmGKhCQ/viewform" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm bg-deep-maroon text-pure-white border border-accent rounded font-label text-label-lg" style="padding:15px 22px; text-decoration:none;">
+    <span class="material-symbols-outlined" aria-hidden="true">upload_file</span>
+    Open Research Submission Form
+    <span aria-hidden="true">↗</span>
+  </a>
+  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" style="margin-top:18px;">
+    Your submission is not automatically published. The editorial team reviews it first.
+    Google sign-in may be required to upload a document. Do not include confidential client information.
+  </p>
+  <p class="font-body text-body-sm" style="margin-top:12px;">Form not opening? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeDm5S3FIk59BfYcU96Vkb2l0N91pLYfDNDP92fJqHwmGKhCQ/viewform" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:#D5A45A;">Open the direct submission link.</a></p>
+</section>
     </main>
 
     <!-- Footer -->
@@ -467,7 +246,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col gap-gutter-sm">
           <span class="font-headline text-headline-md text-pure-white">ChowkWire</span>
           <p class="font-body text-body-sm text-warm-ivory opacity-85">Independent Digital News &amp; Academic Legal Research Portal.</p>
-          <span class="font-mono text-mono-sm text-accent">editorial@chowkwire.in</span>
+          <a class="font-mono text-mono-sm text-accent hover:underline" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=chowkwire%40gmail.com" target="_blank" rel="noopener noreferrer">chowkwire@gmail.com</a>
         </div>
         <div class="flex flex-col gap-gutter-sm">
           <h3 class="font-label text-label-md uppercase tracking-wider text-accent">News &amp; Courts</h3>
@@ -486,7 +265,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col gap-gutter-sm">
           <h3 class="font-label text-label-md uppercase tracking-wider text-accent">Policies</h3>
           <ul class="flex flex-col gap-gutter-xs font-body text-body-sm">
-            <li><a href="../chowkwire_about_us/code.html" class="hover:text-accent">Editorial Policy</a></li>
+            <li><a href="#editorial-policy" class="hover:text-accent">Editorial Policy</a></li>
             <li><a href="#privacy" class="hover:text-accent">Privacy Policy</a></li>
           </ul>
         </div>

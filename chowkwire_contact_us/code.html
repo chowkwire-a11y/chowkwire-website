@@ -128,7 +128,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="bg-deep-maroon text-pure-white border-b-2 border-accent">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
         <a href="../chowkwire_homepage/code.html" class="flex items-center gap-gutter-md">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvF3juuM6-2Eekl04rGUHOpjvQI1Y0dmxmu03RLTcQdQwDTc3Zi85A4k9PAiHUG3uSUWs63xgyateTmosOi4djcT2kdHDuGGUi5APqHzBj_mmp1UKHPmDnS6u3vyfMyVsY_Srn_Z2RkPWTvBVBSIezbM1dQIi7Nae2M457pN2KZblzDiDbjvnMP7qXwCHf30V-dzCnGlBrnevzshSR4PYqRN9_dGTue0_FHwk52v8p_tcthtg6C_fWySRS" alt="ChowkWire logo" class="h-14 w-auto object-contain rounded-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA041FFKMnBqG_v5jq11ryRcySXUeCV2yuccqsf004YQYpEXLLJQSwgQuTSQ-nkaOq4yKZ-_ybQNffcCedr_sPGCZ5ZdCAVX4-FzLHxFJsqOiG48dDi1dzK3t142BpwvNR-rBmiz-6J4PeIxaTbZ8RksRt7fJ-b9ubmbO-RofHNzYbJ5AiN7YFtAgSAO726HJETJZFxeY9oOzp8ADUSCI3Ild2AZi5f2Xeanhze05JjiFBe-ifGsktGU4ND" alt="ChowkWire logo" class="h-14 w-auto object-contain rounded-sm">
           <div class="hidden sm:flex flex-col border-l border-accent pl-gutter-md">
             <span class="font-headline text-headline-sm text-pure-white">Contact ChowkWire</span>
             <span class="font-body text-body-sm text-accent">Editorial Desk · Corrections · Academic Inquiries</span>
@@ -156,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h1 class="font-display text-headline-xl-mobile lg:text-headline-xl text-balance">Send an Editorial or Academic Inquiry</h1>
           <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">For news tips, right-of-reply requests, or law review partnerships.</p>
         </div>
-        <form onsubmit="event.preventDefault(); document.getElementById(&#39;contact-ok&#39;).classList.remove(&#39;hidden&#39;);" class="flex flex-col gap-gutter-md">
+        <form onsubmit="return chowkWireOpenGmailDraft(event);" class="flex flex-col gap-gutter-md">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
             <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md">Full Name *</span><input type="text" required class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded"></label>
             <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md">Email Address *</span><input type="email" required class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded"></label>
@@ -164,7 +164,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md">Department</span><select class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded"><option>Editorial &amp; News Desk</option><option>Law Review &amp; Student Submissions</option><option>Corrections &amp; Fact-Check</option><option>Press &amp; Institutional Partnerships</option></select></label>
           <label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md">Message *</span><textarea rows="4" required class="px-gutter-md py-gutter-sm bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded"></textarea></label>
           <button type="submit" class="self-start px-gutter-xl py-gutter-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded font-label text-label-lg hover:opacity-90">Send Message</button>
-          <p id="contact-ok" class="hidden font-label text-label-md text-success">Thank you. Your inquiry has been logged for the ChowkWire Editorial Desk.</p>
+          <p id="contact-ok" class="hidden font-label text-label-md text-success">Gmail draft opened. Please click Send in Gmail to deliver your message; it is not sent automatically.</p>
         </form>
       </section>
 
@@ -177,7 +177,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col gap-gutter-sm font-body text-body-sm">
             <div class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Official ChowkWire Email</span>
-              <a href="mailto:chowkwire@gmail.com" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary hover:underline">chowkwire@gmail.com</a>
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=chowkwire%40gmail.com" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary hover:underline">chowkwire@gmail.com</a>
             </div>
             <div class="flex flex-col gap-gutter-xs">
               <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Founder Personal Email</span>
@@ -192,13 +192,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div>
               <span class="font-label text-label-sm block">Editorial Desk</span>
               <div class="flex flex-wrap items-center gap-gutter-xs font-mono text-mono-sm text-light-primary dark:text-dark-primary">
-                <a href="mailto:editorial@chowkwire.in" class="hover:underline">editorial@chowkwire.in</a>
-                <span class="text-light-outline-variant dark:text-dark-outline-variant" aria-hidden="true">·</span>
-                <a href="mailto:py5733823@gmail.com" class="hover:underline">py5733823@gmail.com</a>
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=chowkwire%40gmail.com" target="_blank" rel="noopener noreferrer" class="hover:underline">chowkwire@gmail.com</a>
               </div>
             </div>
-            <div><span class="font-label text-label-sm block">Law Review Submissions</span><a href="mailto:chowkwire@gmail.com" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">chowkwire@gmail.com</a></div>
-            <div><span class="font-label text-label-sm block">Corrections &amp; Ombudsman</span><a href="mailto:chowkwire@gmail.com" class="font-mono text-mono-sm hover:underline">chowkwire@gmail.com</a></div>
+            <div><span class="font-label text-label-sm block">Co-Founder (Sidharth Singh)</span><a href="mailto:sidharth.singh4422@gmail.com" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary hover:underline">sidharth.singh4422@gmail.com</a></div>
+            <div><span class="font-label text-label-sm block">Editor-in-Chief (Kumar Harshit)</span><a href="mailto:kumaarhaarshit@gmail.com" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">kumaarhaarshit@gmail.com</a></div>
+            <div><span class="font-label text-label-sm block">Law Review Submissions</span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=chowkwire%40gmail.com" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary hover:underline">chowkwire@gmail.com</a></div>
+            <div><span class="font-label text-label-sm block">Corrections &amp; Ombudsman</span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=chowkwire%40gmail.com" target="_blank" rel="noopener noreferrer" class="font-mono text-mono-sm hover:underline">chowkwire@gmail.com</a></div>
             <div><span class="font-label text-label-sm block">Editorial Office</span><span>ChowkWire</span></div>
           </div>
         </div>
@@ -215,4 +215,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>(function(){const h=document.documentElement,t=document.getElementById('theme-toggle'),i=document.getElementById('theme-icon');function a(d){if(d){h.classList.add('dark');i.textContent='light_mode'}else{h.classList.remove('dark');i.textContent='dark_mode'}}try{if(localStorage.getItem('chowkwire_theme')==='dark')a(true)}catch(e){}t.addEventListener('click',function(){const d=!h.classList.contains('dark');a(d);try{localStorage.setItem('chowkwire_theme',d?'dark':'light')}catch(e){}})})();</script>
 
 
+
+<script>
+// Static GitHub Pages site: prepare an email instead of falsely claiming to save submissions.
+function chowkWireOpenGmailDraft(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const name = (form.querySelector('input[type="text"]')?.value || '').trim();
+  const sender = (form.querySelector('input[type="email"]')?.value || '').trim();
+  const department = form.querySelector('select')?.value || 'General Inquiry';
+  const message = (form.querySelector('textarea')?.value || '').trim();
+  const subject = 'ChowkWire Contact: ' + department;
+  const body = ['Name: ' + name, 'Reply-to: ' + sender, 'Department: ' + department, '', message].join('\n');
+  const compose = 'https://mail.google.com/mail/?view=cm&fs=1&to=chowkwire%40gmail.com&su=' +
+    encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  const opened = window.open(compose, '_blank');
+  if (opened) {
+    opened.opener = null;
+    document.getElementById('contact-ok')?.classList.remove('hidden');
+  } else {
+    window.location.assign(compose);
+  }
+  return false;
+}
+</script>
 </body></html>
