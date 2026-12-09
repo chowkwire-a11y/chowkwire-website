@@ -146,6 +146,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
+<!-- ChowkWire Live Date & Time -->
+<div id="chowkwire-live-clock" style="
+  background: #4b0018;
+  color: white;
+  padding: 9px 20px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+">
+  <span>INDIA | </span>
+  <span id="cw-date-time">Loading...</span>
+  <span> IST</span>
+</div>
+
+<script>
+  function updateChowkWireClock() {
+    const now = new Date();
+
+    const date = now.toLocaleDateString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      weekday: "long",
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    });
+
+    const time = now.toLocaleTimeString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+    });
+
+    document.getElementById("cw-date-time").textContent =
+      date + " | " + time;
+  }
+
+  updateChowkWireClock();
+  setInterval(updateChowkWireClock, 1000);
+</script>
+
     <!-- Utility Top Bar -->
     <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
