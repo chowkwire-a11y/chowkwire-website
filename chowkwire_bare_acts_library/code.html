@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian Bare Acts Library — ChowkWire</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-maroon': '#4B0015',
+        'royal-purple': '#51246D',
+        'antique-gold': '#D5A45A',
+        'warm-ivory': '#FFF9F0',
+        'dark-charcoal': '#202020',
+        'pure-white': '#FFFFFF',
+        'accent': '#D5A45A',
+        'on-accent': '#291800',
+        'accent-container': '#FFEEDB',
+        'on-accent-container': '#442B00',
+        'success': '#1B6B3A',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6F2B',
+        'on-warning': '#060606',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#4B0015',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFECED',
+        'light-on-primary-container': '#400011',
+        'light-secondary': '#51246D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCECFF',
+        'light-on-secondary-container': '#30004B',
+        'light-surface': '#FFF9F0',
+        'light-surface-container-low': '#F6F0E7',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E7E2D9',
+        'light-on-surface': '#202020',
+        'light-on-surface-variant': '#494640',
+        'light-outline': '#7A776F',
+        'light-outline-variant': '#CBC6BD',
+        'dark-primary': '#FFB2BA',
+        'dark-on-primary': '#400011',
+        'dark-primary-container': '#601023',
+        'dark-on-primary-container': '#FFD9DC',
+        'dark-secondary': '#E5B4FF',
+        'dark-on-secondary': '#30004B',
+        'dark-secondary-container': '#471A63',
+        'dark-on-secondary-container': '#F4D9FF',
+        'dark-surface': '#1D1B16',
+        'dark-surface-container-low': '#261819',
+        'dark-surface-container': '#32302A',
+        'dark-surface-container-high': '#3D2C2E',
+        'dark-on-surface': '#F6F0E7',
+        'dark-on-surface-variant': '#CBC6BD',
+        'dark-outline': '#949089',
+        'dark-outline-variant': '#494640',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-xl-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+<meta name="description" content="Explore Indian Bare Acts on ChowkWire. Browse featured legislation and access official India Code sources."></head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Utility Top Bar -->
+    <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <time class="font-mono text-mono-sm tabular-nums" id="cw-library-live-date" aria-label="Current date in India">Loading…</time><span aria-hidden="true">·</span><time class="font-mono text-mono-sm tabular-nums" id="cw-library-live-time" aria-label="Live Indian time">Loading IST…</time>
+          <span class="hidden sm:inline" aria-hidden="true">|</span>
+          <span class="hidden sm:inline font-body text-body-sm" data-design-text-token="body-sm">Bhubaneswar · Independent News &amp; Legal Research</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+            <span id="theme-label" class="hidden sm:inline" data-design-text-token="label-sm">Dark Mode</span>
+          </button>
+          <a href="#newsletter" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90">
+            <span data-design-text-token="label-sm">Subscribe</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Masthead -->
+    <header class="bg-deep-maroon text-pure-white border-b-2 border-accent">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-accent text-pure-white">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <a href="../chowkwire_homepage/code.html" class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrADo2BaxNBN1P-3movdFK0sI4gRrjMQQ2XMxPT0CG3ml4f72N8KOa_CqlSgmircMiPYjir7vLBRpiGVJH5ZOpVs69Fr0oAFRgTjNE9L8ajxg3i95CeBaFNnG8BoQ8fHAoWhfRhIPwJJEn6vFx9rOHZiJh-osTMhBhIg_WY21Ie0TJF92rI6rcIprh3ZwY-rZt21TUPRIYsnqEcCq_g36zmo9l28lgHeWOphy4Akxkez86NxMrhvsRA-qJYB" alt="ChowkWire logo" class="h-14 sm:h-16 w-auto object-contain rounded-sm">
+            <div class="hidden sm:flex flex-col border-l border-accent pl-gutter-md">
+              <span class="font-headline text-headline-sm text-pure-white tracking-wide">The Public Square of Law &amp; Journalism</span>
+              <span class="font-body text-body-sm text-accent">Daily Reporting · Academic Legal Research</span>
+            </div>
+          </a>
+        </div>
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+          <a href="../chowkwire_submit_your_work/code.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-accent text-on-accent rounded font-label text-label-lg hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_document</span>
+            <span data-design-text-token="label-lg">Submit Manuscript</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Main Navigation -->
+    <nav aria-label="Primary navigation" class="sticky top-0 z-40 bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg">
+        <ul class="hidden lg:flex items-center justify-between gap-gutter-sm py-gutter-sm overflow-x-auto">
+          <li><a href="../chowkwire_homepage/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap">Home</a></li>
+          <li><a href="../chowkwire_news_article_detail/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap">Latest News</a></li>
+          <li><a href="../chowkwire_news_article_detail/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap">Legal News</a></li>
+          <li><a href="../chowkwire_news_article_detail/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap">Supreme Court &amp; High Courts</a></li>
+          <li><a href="../chowkwire_research_paper_directory/code.html"  class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap">Research Papers</a></li>
+          <li><a href="../chowkwire_research_paper_directory/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary whitespace-nowrap">Journal Articles</a></li>
+          <li><a href="../chowkwire_research_paper_directory/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary whitespace-nowrap">Student Blogs</a></li>
+          <li><a href="../chowkwire_authors_and_contributors/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap">Authors &amp; Contributors</a></li>
+          <li><a aria-current="page" href="code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-secondary dark:text-dark-secondary border-b-2 border-light-secondary dark:border-dark-secondary whitespace-nowrap">Bare Acts</a></li>
+<li><a href="../chowkwire_submit_your_work/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap">Submit Your Work</a></li>
+          <li><a href="../chowkwire_about_us/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap">About Us</a></li>
+          <li><a href="../chowkwire_contact_us/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap">Contact Us</a></li>
+        </ul>
+      </div>
+      <div id="mobile-menu-drawer" class="hidden lg:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container px-gutter-md py-gutter-md">
+        <ul class="grid grid-cols-2 gap-gutter-sm">
+          <li><a href="../chowkwire_homepage/code.html" class="block py-gutter-xs font-label text-label-md">Home</a></li>
+          <li><a href="../chowkwire_news_article_detail/code.html" class="block py-gutter-xs font-label text-label-md">Latest News</a></li>
+          <li><a href="../chowkwire_research_paper_directory/code.html" class="block py-gutter-xs font-label text-label-md text-light-secondary dark:text-dark-secondary">Research Papers</a></li>
+          <li><a aria-current="page" class="block py-gutter-xs font-label text-label-md text-light-secondary dark:text-dark-secondary" href="code.html">Bare Acts Library</a></li>
+          <li><a href="../chowkwire_submit_your_work/code.html" class="block py-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary">Submit Your Work</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Directory Content -->
+    
+<main id="bare-acts-library" class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+  <section class="border-t-2 border-light-secondary dark:border-dark-secondary pt-gutter-lg flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+    <div class="flex flex-col gap-gutter-sm max-w-[760px]">
+      <div class="flex flex-wrap items-center gap-gutter-xs font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <a href="../chowkwire_homepage/code.html" class="hover:text-light-primary dark:hover:text-dark-primary">ChowkWire</a>
+        <span aria-hidden="true">/</span><span>Legal Research Portal</span>
+        <span aria-hidden="true">/</span><span class="text-light-secondary dark:text-dark-secondary">Bare Acts</span>
+      </div>
+      <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Indian Bare Acts <span class="text-light-secondary dark:text-dark-secondary">Library</span></h1>
+      <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-[690px]">Explore landmark Indian statutes by subject. Search a curated quick-access catalogue and consult the official government text before citing any provision.</p>
+    </div>
+    <a class="inline-flex shrink-0 items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-deep-maroon hover:bg-royal-purple text-pure-white font-label text-label-md transition-colors duration-state-change shadow-sm" href="https://indiacode.gov.in/" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">open_in_new</span> India Code — Official Portal</a>
+  </section>
+
+  <section aria-label="What this library covers" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+    <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant border-t-[3px] border-t-accent rounded p-gutter-lg flex gap-gutter-md">
+      <span class="material-symbols-outlined text-[26px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">menu_book</span>
+      <div><h2 class="font-headline text-headline-sm">Featured Central Acts</h2><p class="font-body text-body-sm mt-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant"><span id="cw-act-total">28</span> searchable entries across major legal subjects.</p></div>
+    </div>
+    <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant border-t-[3px] border-t-accent rounded p-gutter-lg flex gap-gutter-md">
+      <span class="material-symbols-outlined text-[26px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">account_balance</span>
+      <div><h2 class="font-headline text-headline-sm">State &amp; UT Legislation</h2><p class="font-body text-body-sm mt-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">Find state-specific laws through India Code's government catalogue.</p></div>
+    </div>
+    <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant border-t-[3px] border-t-accent rounded p-gutter-lg flex gap-gutter-md">
+      <span class="material-symbols-outlined text-[26px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">verified</span>
+      <div><h2 class="font-headline text-headline-sm">Official-Source Access</h2><p class="font-body text-body-sm mt-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">Verify amendments, notifications and commencement dates.</p></div>
+    </div>
+  </section>
+
+  <section id="act-search" class="flex flex-col gap-gutter-lg" aria-labelledby="browse-heading">
+    <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs"><p class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase tracking-widest">ChowkWire Legal Reference Desk</p><h2 id="browse-heading" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Browse Indian Legislation</h2><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Search Act name, year, abbreviation or legal subject.</p></div>
+        <a class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline inline-flex items-center gap-gutter-xs" target="_blank" rel="noopener noreferrer" href="https://indiacode.gov.in/">Full catalogue <span class="material-symbols-outlined text-[16px]" aria-hidden="true">north_east</span></a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_260px_auto] gap-gutter-md items-end">
+        <div><label class="block font-label text-label-sm font-semibold mb-gutter-xs" for="cw-act-query">Search Bare Acts</label><div class="relative"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search</span><input id="cw-act-query" type="search" autocomplete="off" placeholder="e.g. BNSS, Constitution, Contract..." class="w-full pl-10 pr-3 py-3 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-secondary dark:focus:border-dark-secondary focus:ring-2 focus:ring-light-secondary/20" /></div></div>
+        <div><label class="block font-label text-label-sm font-semibold mb-gutter-xs" for="cw-act-category">Subject</label><select id="cw-act-category" class="w-full py-3 px-3 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded font-body text-body-md text-light-on-surface dark:text-dark-on-surface"><option value="All">All subjects</option></select></div>
+        <button id="cw-act-clear" type="button" class="inline-flex items-center justify-center gap-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-3 rounded font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span> Reset</button>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md"><p id="cw-act-count" aria-live="polite" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Loading Acts…</p><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Curated quick access · Not a complete database</span></div>
+    </div>
+    <div id="cw-act-list" aria-live="polite" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md"></div>
+    <div id="cw-act-empty" class="hidden items-center flex-col gap-gutter-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-gutter-xl text-center"><span class="material-symbols-outlined text-[40px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">search_off</span><h3 class="font-headline text-headline-md">No matching Act in this list</h3><p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Try another keyword or browse India's complete legislation catalogue.</p><a href="https://indiacode.gov.in/" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">Search India Code ↗</a></div>
+  </section>
+
+  <section class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-l-4 border-accent p-gutter-lg rounded flex flex-col md:flex-row justify-between items-start md:items-center gap-gutter-lg" aria-labelledby="source-guidance-heading">
+    <div class="flex flex-col gap-gutter-sm max-w-[760px]"><h2 id="source-guidance-heading" class="font-headline text-headline-md">Looking for another Central, State or UT Act?</h2><p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Use the Government of India's India Code portal. Check consolidated text, amendment history and commencement details for your research.</p></div>
+    <a class="inline-flex shrink-0 items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-royal-purple hover:bg-deep-maroon text-pure-white font-label text-label-md transition-colors duration-state-change" target="_blank" rel="noopener noreferrer" href="https://indiacode.gov.in/">Browse India Code <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span></a>
+  </section>
+  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md"><strong>Editorial note:</strong> ChowkWire is an independent publication, not a government legislation database. These are featured references, not a complete or continuously updated list. Verify the law's current status, amendments and effective dates using India Code, the Gazette or other authoritative sources. A listed title does not imply the Act is fully in force.</p>
+</main>
+
+
+    <!-- Footer -->
+    <footer class="bg-deep-maroon text-pure-white border-t-2 border-accent mt-auto">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-headline text-headline-md text-pure-white">ChowkWire</span>
+          <p class="font-body text-body-sm text-warm-ivory opacity-85 text-pretty">An independent Indian digital news organization and academic legal research publishing portal.</p>
+          <a class="font-mono text-mono-sm text-accent hover:underline" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=chowkwire%40gmail.com" target="_blank" rel="noopener noreferrer">chowkwire@gmail.com</a>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-accent">News &amp; Courts</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm">
+            <li><a href="../chowkwire_homepage/code.html" class="hover:text-accent">Homepage</a></li>
+            <li><a href="../chowkwire_news_article_detail/code.html" class="hover:text-accent">Latest News</a></li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-accent">Academic Portal</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm">
+            <li><a href="../chowkwire_research_paper_directory/code.html" class="hover:text-accent">Research Papers</a></li>
+            <li><a href="../chowkwire_submit_your_work/code.html" class="hover:text-accent">Submit Your Work</a></li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-label text-label-md uppercase tracking-wider text-accent">Governance</h3>
+          <ul class="flex flex-col gap-gutter-xs font-body text-body-sm">
+            <li><a href="#editorial-policy" class="hover:text-accent">Editorial &amp; Corrections Policy</a></li>
+            <li><a href="#privacy" class="hover:text-accent">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-accent">
+        <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm font-body text-body-sm text-warm-ivory opacity-85">
+          <span>© 2026 ChowkWire Media &amp; Legal Research Trust. All rights reserved.</span>
+          <span>ChowkWire</span>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg right-gutter-lg z-50 px-gutter-lg py-gutter-sm rounded bg-dark-charcoal text-pure-white border border-accent font-label text-label-md">
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <script>
+(function () {
+  const html = document.documentElement;
+  const toggle = document.getElementById('theme-toggle');
+  const icon = document.getElementById('theme-icon');
+  const label = document.getElementById('theme-label');
+  function setTheme(dark) {
+    html.classList.toggle('dark', dark);
+    if (icon) icon.textContent = dark ? 'light_mode' : 'dark_mode';
+    if (label) label.textContent = dark ? 'Light Mode' : 'Dark Mode';
+  }
+  try { setTheme(localStorage.getItem('chowkwire_theme') === 'dark'); } catch (err) {}
+  if (toggle) toggle.addEventListener('click', () => {
+    const dark = !html.classList.contains('dark'); setTheme(dark);
+    try {localStorage.setItem('chowkwire_theme', dark ? 'dark' : 'light');} catch (err) {}
+  });
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const drawer = document.getElementById('mobile-menu-drawer');
+  if (mobileBtn && drawer) mobileBtn.addEventListener('click', function () {
+    const hidden = drawer.classList.toggle('hidden');
+    this.setAttribute('aria-expanded', String(!hidden));
+  });
+  // Fixed to the India timezone so visitors outside India also see IST.
+  const dateNode = document.getElementById('cw-library-live-date');
+  const timeNode = document.getElementById('cw-library-live-time');
+  const dateFormat = new Intl.DateTimeFormat('en-IN', {timeZone:'Asia/Kolkata', weekday:'long', day:'2-digit', month:'short', year:'numeric'});
+  const timeFormat = new Intl.DateTimeFormat('en-IN', {timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+  function updateClock() {
+    const current = new Date();
+    if (dateNode) dateNode.textContent = dateFormat.format(current);
+    if (timeNode) timeNode.textContent = timeFormat.format(current) + ' IST';
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  const acts = [{"name":"The Constitution of India","category":"Constitutional","year":"1950","pdf":"https://indiacode.gov.in/server/api/core/bitstreams/2bd776ff-891e-444c-9344-f63df7b299fc/content","keywords":"constitution fundamental rights"},{"name":"Bharatiya Nyaya Sanhita, 2023 (BNS)","category":"Criminal","year":"2023","pdf":"https://indiacode.gov.in/server/api/core/bitstreams/8007a80e-259b-429d-9ca4-1a2f474b5000/content","keywords":"criminal offences punishments bns"},{"name":"Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS)","category":"Criminal","year":"2023","pdf":"https://www.indiacode.nic.in/bitstream/123456789/21920/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf","keywords":"criminal procedure investigation trial arrest bnss"},{"name":"Bharatiya Sakshya Adhiniyam, 2023 (BSA)","category":"Criminal","year":"2023","pdf":"https://indiacode.gov.in/server/api/core/bitstreams/fa0f7526-d871-41f2-a644-2a42952211f5/content","keywords":"evidence admissibility bsa"},{"name":"The Transfer of Property Act, 1882","category":"Property & Civil","year":"1882","pdf":"https://indiacode.gov.in/server/api/core/bitstreams/df9f8770-4efe-4cf9-85ba-1ea884649679/content","keywords":"tpa property mortgage sale lease"},{"name":"The Indian Contract Act, 1872","category":"Property & Civil","year":"1872","pdf":"https://indiacode.gov.in/server/api/core/bitstreams/e7571d39-11a7-4a2c-86e3-c515ae43e617/content","keywords":"contracts offer consideration breach"},{"name":"The Code of Civil Procedure, 1908","category":"Property & Civil","year":"1908","pdf":"","keywords":"cpc suits civil procedure"},{"name":"The Specific Relief Act, 1963","category":"Property & Civil","year":"1963","pdf":"","keywords":"specific performance injunction"},{"name":"The Registration Act, 1908","category":"Property & Civil","year":"1908","pdf":"","keywords":"deeds registration"},{"name":"The Limitation Act, 1963","category":"Property & Civil","year":"1963","pdf":"","keywords":"limitation period civil"},{"name":"The Companies Act, 2013","category":"Corporate & Commerce","year":"2013","pdf":"","keywords":"company incorporation directors"},{"name":"The Insolvency and Bankruptcy Code, 2016","category":"Corporate & Commerce","year":"2016","pdf":"","keywords":"ibc insolvency bankruptcy"},{"name":"The Limited Liability Partnership Act, 2008","category":"Corporate & Commerce","year":"2008","pdf":"","keywords":"llp partnership"},{"name":"The Competition Act, 2002","category":"Corporate & Commerce","year":"2002","pdf":"","keywords":"competition antitrust cci"},{"name":"The Arbitration and Conciliation Act, 1996","category":"Corporate & Commerce","year":"1996","pdf":"","keywords":"adr arbitration"},{"name":"The Consumer Protection Act, 2019","category":"Rights & Governance","year":"2019","pdf":"","keywords":"consumer rights complaints"},{"name":"The Right to Information Act, 2005","category":"Rights & Governance","year":"2005","pdf":"","keywords":"rti transparency"},{"name":"The Protection of Children from Sexual Offences Act, 2012 (POCSO)","category":"Rights & Governance","year":"2012","pdf":"","keywords":"child protection pocso"},{"name":"The Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act, 1989","category":"Rights & Governance","year":"1989","pdf":"","keywords":"sc st atrocities"},{"name":"The Prevention of Corruption Act, 1988","category":"Rights & Governance","year":"1988","pdf":"","keywords":"anticorruption"},{"name":"The Hindu Marriage Act, 1955","category":"Family & Personal","year":"1955","pdf":"","keywords":"family divorce marriage"},{"name":"The Hindu Succession Act, 1956","category":"Family & Personal","year":"1956","pdf":"","keywords":"inheritance succession"},{"name":"The Hindu Adoptions and Maintenance Act, 1956","category":"Family & Personal","year":"1956","pdf":"","keywords":"adoption maintenance"},{"name":"The Guardians and Wards Act, 1890","category":"Family & Personal","year":"1890","pdf":"","keywords":"guardianship"},{"name":"The Information Technology Act, 2000","category":"Technology","year":"2000","pdf":"","keywords":"it cyber digital"},{"name":"The Digital Personal Data Protection Act, 2023","category":"Technology","year":"2023","pdf":"","keywords":"dpdp privacy data"},{"name":"The Motor Vehicles Act, 1988","category":"Other","year":"1988","pdf":"","keywords":"road transport motor"},{"name":"The Environment (Protection) Act, 1986","category":"Other","year":"1986","pdf":"","keywords":"environment"}];
+  const categories = ['All', ...new Set(acts.map(x=>x.category))];
+  const list = document.getElementById('cw-act-list');
+  const query = document.getElementById('cw-act-query');
+  const category = document.getElementById('cw-act-category');
+  const count = document.getElementById('cw-act-count');
+  const empty = document.getElementById('cw-act-empty');
+  const total = document.getElementById('cw-act-total');
+  total.textContent = String(acts.length);
+  categories.slice(1).forEach(c => {
+    const option = document.createElement('option'); option.value=c; option.textContent=c;
+    category.append(option);
+  });
+  function render() {
+    const term = query.value.trim().toLocaleLowerCase();
+    const selected = category.value;
+    const result = acts.filter(a => {
+      return (selected === 'All' || a.category === selected) &&
+        (!term || [a.name,a.category,a.year,a.keywords].join(' ').toLocaleLowerCase().includes(term));
+    });
+    const frag = document.createDocumentFragment();
+    result.forEach(a => {
+      const card = document.createElement('article');
+      card.className = 'bg-light-surface-container dark:bg-dark-surface-container rounded border border-light-outline-variant dark:border-dark-outline-variant border-t-[3px] border-t-light-secondary dark:border-t-dark-secondary p-gutter-lg flex flex-col gap-gutter-sm hover:shadow-md transition-shadow';
+      const head = document.createElement('div'); head.className = 'flex flex-wrap items-center justify-between gap-gutter-xs';
+      const badge = document.createElement('span');badge.className='font-label text-label-sm uppercase tracking-wider text-light-secondary dark:text-dark-secondary font-semibold';badge.textContent = a.category;
+      const year = document.createElement('span');year.className='font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';year.textContent=a.year;
+      head.append(badge,year);
+      const heading = document.createElement('h3');heading.className='font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface text-balance flex-1';heading.textContent = a.name;
+      const source = document.createElement('p');source.className='font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant'; source.textContent = a.pdf ? 'Official government PDF linked' : 'Find the latest text on India Code';
+      const links = document.createElement('div');links.className='flex items-center justify-between gap-gutter-sm pt-gutter-md mt-auto border-t border-light-outline-variant dark:border-dark-outline-variant';
+      const link = document.createElement('a');link.className='font-label text-label-md text-light-primary dark:text-dark-primary hover:underline inline-flex items-center gap-gutter-xs';link.textContent = a.pdf ? 'View Act PDF' : 'Find on India Code';link.href = a.pdf || 'https://indiacode.gov.in/';link.target='_blank';link.rel='noopener noreferrer';
+      const symbol = document.createElement('span');symbol.className='material-symbols-outlined text-[17px]';symbol.textContent='north_east';symbol.setAttribute('aria-hidden','true');link.append(symbol);
+      const sr = document.createElement('span');sr.className='font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';sr.textContent='Government source';links.append(link,sr);
+      card.append(head,heading,source,links);frag.append(card);
+    });
+    list.replaceChildren(frag);
+    count.textContent='Showing '+result.length+' of '+acts.length+' featured Acts';
+    empty.classList.toggle('hidden',result.length > 0);
+    empty.classList.toggle('flex',result.length === 0);
+  }
+  query.addEventListener('input',render);
+  category.addEventListener('change',render);
+  document.getElementById('cw-act-clear').addEventListener('click',()=>{query.value='';category.value='All';render();query.focus();});
+  render();
+})();
+</script>
+</body></html>
