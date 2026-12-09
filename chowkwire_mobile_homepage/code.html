@@ -137,11 +137,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <li><a href="../chowkwire_mobile_homepage/code.html" class="block py-gutter-xs text-light-primary">Home</a></li>
           <li><a href="../chowkwire_mobile_news_article/code.html" class="block py-gutter-xs">Latest News</a></li>
           <li><a href="../chowkwire_mobile_research_directory/code.html" class="block py-gutter-xs text-light-secondary">Research Directory</a></li>
+          <li><a href="../chowkwire_bare_acts_library/code.html" class="block py-gutter-xs text-light-secondary">Bare Acts</a></li>
           <li><a href="../chowkwire_mobile_submit_your_work/code.html" class="block py-gutter-xs">Submit Your Work</a></li>
           <li><a href="../chowkwire_mobile_student_dashboard/code.html" class="block py-gutter-xs">Student Dashboard</a></li>
         </ul>
       </nav>
     </header>
+
+    <!-- Live date and time: Indian Standard Time -->
+    <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs flex flex-wrap items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <time id="cw-home-live-date" class="font-mono text-mono-sm tabular-nums" aria-label="Current date in India">Loading date...</time>
+      <span aria-hidden="true">·</span>
+      <time id="cw-home-live-time" class="font-mono text-mono-sm tabular-nums font-semibold" aria-label="Live time in India">Loading IST...</time>
+    </div>
 
     <!-- Breaking Strip -->
     <div class="bg-light-primary-container text-light-on-primary-container px-gutter-md py-gutter-xs flex items-center gap-gutter-sm border-b border-light-outline-variant">
@@ -196,5 +204,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
   <script>document.getElementById('m-menu-btn').addEventListener('click',function(){document.getElementById('m-drawer').classList.toggle('hidden')});</script>
 
+
+
+  <script>
+    // Live India date/time (presentation only). News/article timestamps are separate.
+    (function () {
+      const dateNode = document.getElementById('cw-home-live-date');
+      const timeNode = document.getElementById('cw-home-live-time');
+      if (!dateNode || !timeNode) return;
+      const fmtDate = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+      });
+      const fmtTime = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      });
+      function updateHomeClock() {
+        const now = new Date();
+        dateNode.textContent = fmtDate.format(now);
+        timeNode.textContent = fmtTime.format(now) + ' IST';
+        dateNode.dateTime = now.toISOString();
+        timeNode.dateTime = now.toISOString();
+      }
+      updateHomeClock();
+      window.setInterval(updateHomeClock, 1000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) updateHomeClock();
+      });
+    })();
+  </script>
 
 </body></html>

@@ -136,7 +136,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
         <div class="flex items-center gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Monday, 07 Dec 2026</span>
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm"><time id="cw-site-live-date" aria-label="Current Indian date">Loading date…</time> <span aria-hidden="true">·</span> <time id="cw-site-live-time" aria-label="Current Indian time">Loading IST…</time></span>
           <span class="hidden sm:inline" aria-hidden="true">|</span>
           <span class="hidden sm:inline font-body text-body-sm" data-design-text-token="body-sm">Bhubaneswar · Independent News &amp; Legal Research</span>
         </div>
@@ -212,6 +212,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <li><a href="#legal-news" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-md">Legal News</a></li>
           <li><a href="#courts" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-md">Supreme Court &amp; High Courts</a></li>
           <li><a href="../chowkwire_research_paper_directory/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-secondary dark:text-dark-secondary hover:opacity-80 whitespace-nowrap transition-opacity duration-state-change" data-design-text-token="label-md">Research Papers</a></li>
+          <li><a href="../chowkwire_bare_acts_library/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-secondary dark:text-dark-secondary hover:opacity-80 whitespace-nowrap transition-opacity duration-state-change">Bare Acts</a></li>
           <li><a href="../chowkwire_research_paper_directory/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-md">Journal Articles</a></li>
           <li><a href="#student-blogs" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-secondary dark:hover:text-dark-secondary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-md">Student Blogs</a></li>
           <li><a href="#authors" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-md">Authors &amp; Contributors</a></li>
@@ -227,6 +228,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <li><a href="../chowkwire_homepage/code.html" class="block py-gutter-xs font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Home</a></li>
           <li><a href="#latest-news" class="block py-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary">Latest News</a></li>
           <li><a href="../chowkwire_research_paper_directory/code.html" class="block py-gutter-xs font-label text-label-md text-light-secondary dark:text-dark-secondary">Research Papers</a></li>
+          <li><a href="../chowkwire_bare_acts_library/code.html" class="block py-gutter-xs font-label text-label-md text-light-secondary dark:text-dark-secondary hover:text-light-primary dark:hover:text-dark-primary">Bare Acts</a></li>
           <li><a href="../chowkwire_submit_your_work/code.html" class="block py-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary">Submit Your Work</a></li>
         </ul>
       </div>
@@ -512,4 +514,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+
+  <!-- ChowkWire live IST clock: display only; publication and editorial record dates are unchanged. -->
+  <script>
+    (function () {
+      'use strict';
+      const dateNode = document.getElementById('cw-site-live-date');
+      const timeNode = document.getElementById('cw-site-live-time');
+      if (!dateNode || !timeNode) return;
+      const dateFormat = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+      });
+      const timeFormat = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      });
+      function updateLiveTime() {
+        const now = new Date();
+        dateNode.textContent = dateFormat.format(now);
+        timeNode.textContent = timeFormat.format(now) + ' IST';
+        dateNode.dateTime = now.toISOString();
+        timeNode.dateTime = now.toISOString();
+      }
+      updateLiveTime();
+      window.setInterval(updateLiveTime, 1000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) updateLiveTime();
+      });
+    })();
+  </script>
 </body></html>

@@ -125,6 +125,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- ChowkWire Live Date and Time: consistent across the entire website -->
+    <div id="cw-site-clock-strip" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center flex-wrap gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm tabular-nums">
+          <time id="cw-site-live-date" aria-label="Current Indian date">Loading date…</time>
+          <span aria-hidden="true">·</span>
+          <time id="cw-site-live-time" aria-label="Current Indian time">Loading IST…</time>
+          <span class="hidden sm:inline" aria-hidden="true">|</span>
+          <span class="hidden sm:inline font-body text-body-sm">Bhubaneswar · Independent News &amp; Legal Research</span>
+        </div>
+      </div>
+    </div>
+
     <header class="bg-deep-maroon text-pure-white border-b-2 border-accent">
       <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
         <a href="../chowkwire_homepage/code.html" class="flex items-center gap-gutter-md">
@@ -148,6 +161,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <li><a href="../chowkwire_latest_news/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md hover:text-light-primary">Latest News</a></li>
           <li><a href="#legal" aria-current="page" class="px-gutter-xs py-gutter-xs font-label text-label-md text-light-secondary dark:text-dark-secondary border-b-2 border-light-secondary dark:border-dark-secondary">Legal News &amp; Courts</a></li>
           <li><a href="../chowkwire_research_paper_directory/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md hover:text-light-secondary">Research Papers</a></li>
+          <li><a href="../chowkwire_bare_acts_library/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md hover:text-light-secondary">Bare Acts</a></li>
           <li><a href="../chowkwire_author_profile_publication_history/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md hover:text-light-primary">Authors</a></li>
           <li><a href="../chowkwire_about_us/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md hover:text-light-primary">About Us</a></li>
           <li><a href="../chowkwire_contact_us/code.html" class="px-gutter-xs py-gutter-xs font-label text-label-md hover:text-light-primary">Contact Us</a></li>
@@ -204,4 +218,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>(function(){const h=document.documentElement,t=document.getElementById('theme-toggle'),i=document.getElementById('theme-icon');function a(d){if(d){h.classList.add('dark');i.textContent='light_mode'}else{h.classList.remove('dark');i.textContent='dark_mode'}}try{if(localStorage.getItem('chowkwire_theme')==='dark')a(true)}catch(e){}t.addEventListener('click',function(){const d=!h.classList.contains('dark');a(d);try{localStorage.setItem('chowkwire_theme',d?'dark':'light')}catch(e){}})})();</script>
 
 
+
+  <!-- ChowkWire live IST clock: display only; publication and editorial record dates are unchanged. -->
+  <script>
+    (function () {
+      'use strict';
+      const dateNode = document.getElementById('cw-site-live-date');
+      const timeNode = document.getElementById('cw-site-live-time');
+      if (!dateNode || !timeNode) return;
+      const dateFormat = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+      });
+      const timeFormat = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      });
+      function updateLiveTime() {
+        const now = new Date();
+        dateNode.textContent = dateFormat.format(now);
+        timeNode.textContent = timeFormat.format(now) + ' IST';
+        dateNode.dateTime = now.toISOString();
+        timeNode.dateTime = now.toISOString();
+      }
+      updateLiveTime();
+      window.setInterval(updateLiveTime, 1000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) updateLiveTime();
+      });
+    })();
+  </script>
 </body></html>
